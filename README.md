@@ -13,24 +13,35 @@ engineering-standards/
 │   ├── code-organization.md # Giới hạn dòng, chia nhỏ, tách dùng chung, constants
 │   ├── error-handling.md  # Xử lý lỗi & logging
 │   ├── debugging.md       # Quy trình debug + debug cùng AI tiết kiệm token
-│   ├── testing.md         # Chiến lược test
+│   ├── testing.md         # Chiến lược test, factory, snapshot
 │   ├── security.md        # Bảo mật cơ bản
 │   ├── code-review.md     # Quy trình & checklist review
-│   └── git.md             # Branch, commit, PR
+│   ├── git.md             # Branch, commit, PR
+│   ├── i18n.md            # Đa ngôn ngữ, key, format theo locale
+│   ├── datetime-money.md  # Ngày giờ (UTC) & tiền (không float)
+│   ├── performance.md     # Performance budget, đo lường
+│   ├── accessibility.md   # WCAG AA, bàn phím, tương phản
+│   ├── dependencies.md    # Chọn, cập nhật, gỡ thư viện
+│   ├── feature-flags.md   # Loại flag, đặt tên, dọn flag
+│   ├── documentation.md   # Comment, JSDoc, TODO, deprecation
+│   └── ai-assisted-coding.md # Quy tắc khi code cùng AI
 ├── architecture/          # Kiến trúc dùng chung FE / BE / hệ thống
 │   ├── system-overview.md # Bức tranh tổng thể, chọn mô hình theo quy mô
 │   ├── frontend.md        # Feature-based, state, gọi API
 │   ├── backend.md         # Layered → Clean/Hexagonal, modular monolith
 │   ├── api-design.md      # Chuẩn REST API, định dạng lỗi, phân trang
+│   ├── database.md        # Đặt tên, kiểu dữ liệu, index, migration an toàn
+│   ├── caching.md         # Các tầng cache, key, invalidation
 │   ├── monorepo.md        # Chia sẻ type/schema giữa FE và BE
 │   └── adr/               # Architecture Decision Records
 ├── stacks/                # Chuẩn RIÊNG cho từng stack, mỗi stack 1 folder
 │   ├── _template/         # Khuôn để tạo stack mới
 │   ├── javascript/
 │   ├── typescript/
-│   ├── react/
+│   ├── react/             # + components, async-data, forms, styling
 │   ├── nextjs/
 │   └── nodejs/
+├── process/               # Quy trình: DoD, CI/CD, release, CODEOWNERS, tech debt, onboarding, incident
 ├── skills/                # Skill cho Claude / AI agent (xem skills/README.md)
 │   ├── engineering-standards/ # Áp dụng bộ chuẩn khi code / review / debug
 │   └── learn-from-repo/       # Học quy chuẩn từ repo bên ngoài

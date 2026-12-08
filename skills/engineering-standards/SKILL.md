@@ -27,6 +27,25 @@ Xem `package.json`, file cấu hình (`next.config.*`, `vite.config.*`, `nest-cl
 | Node.js / NestJS / Express | + `stacks/nodejs/*`, `architecture/backend.md`, `architecture/api-design.md` |
 | Monorepo FE + BE | + `architecture/monorepo.md` |
 
+Đọc thêm **theo việc đang làm**:
+
+| Việc | File |
+|---|---|
+| Gọi API, mutation, tìm kiếm (FE) | `stacks/react/async-data.md` |
+| Form | `stacks/react/forms.md`, `core/i18n.md` |
+| Style, UI | `stacks/react/styling.md`, `stacks/react/components.md`, `core/accessibility.md` |
+| Text hiển thị | `core/i18n.md` |
+| Ngày giờ, tiền | `core/datetime-money.md` |
+| Schema DB, migration, query | `architecture/database.md` |
+| Cache | `architecture/caching.md` |
+| Thêm thư viện | `core/dependencies.md` |
+| Feature flag | `core/feature-flags.md` |
+| Test | `core/testing.md` |
+| Comment, tài liệu, deprecate | `core/documentation.md` |
+| Tối ưu hiệu năng | `core/performance.md` |
+| CI/CD, release, hotfix | `process/ci-cd.md`, `process/release.md` |
+| Kiểm tra trước khi báo "xong" | `process/definition-of-done.md` |
+
 Chỉ đọc file cần cho việc đang làm, không nạp toàn bộ repo.
 Nếu stack chưa có trong `stacks/`, áp dụng `core/` + `architecture/`, tra repo chuyên biệt trong `references/external-repos.md`, và đề xuất thêm stack bằng skill `learn-from-repo` + `./scripts/new-stack.sh <tên>`.
 
@@ -79,3 +98,6 @@ Commit message theo Conventional Commits (`core/git.md`): `feat(scope): ...`, `f
 - Không import chéo giữa các feature/module (chỉ qua public API `index.ts` / module export).
 - Không thêm abstraction, thư viện, hoặc layer khi chưa có nhu cầu thật (KISS, YAGNI).
 - Không tạo file vượt giới hạn dòng, không copy-paste component sang nơi thứ 2, không hardcode giá trị lặp lại.
+- Không dùng float cho tiền, không lưu thời điểm không có múi giờ, không nối chuỗi để ghép câu hiển thị.
+- Không thêm thư viện thứ hai cho việc đã có thư viện chuẩn (`core/dependencies.md`).
+- Không báo "xong" khi chưa đạt `process/definition-of-done.md` (test, lint, typecheck xanh).

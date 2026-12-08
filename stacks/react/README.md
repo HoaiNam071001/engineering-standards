@@ -8,6 +8,9 @@
 |---|---|
 | [coding-style.md](coding-style.md) | Component, props, hooks, state, styling, test |
 | [components.md](components.md) | Chia nhỏ component, khi nào tách ra dùng chung, thiết kế component shared |
+| [async-data.md](async-data.md) | Race condition, debounce, chống submit 2 lần, optimistic update, query key |
+| [forms.md](forms.md) | Form, thời điểm validate, hiển thị lỗi, câu chữ thông báo |
+| [styling.md](styling.md) | Design token, Tailwind, breakpoint, variant, dark mode |
 | [project-structure.md](project-structure.md) | Cấu trúc feature-based (bulletproof-react) |
 | [tooling.md](tooling.md) | Vite, ESLint React, Vitest + Testing Library, MSW, Playwright |
 
@@ -35,6 +38,8 @@
 - [ ] `key` ổn định cho list (id, không dùng index nếu list thay đổi)
 - [ ] Logic phức tạp tách thành custom hook `useXxx`
 - [ ] Mỗi màn hình có đủ loading / error / empty
+- [ ] Không race condition: query key đủ tham số, abort request cũ, debounce ô tìm kiếm, disable nút khi đang gửi
+- [ ] Không giá trị Tailwind tuỳ ý (`w-[37px]`); màu, khoảng cách lấy từ token
 - [ ] Feature không import lẫn nhau (ESLint ép)
 
 ## Nguồn tham khảo

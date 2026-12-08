@@ -1,0 +1,149 @@
+# javascript: Tooling
+
+Cấu hình **nền** cho mọi dự án JS/TS. Các stack khác (typescript, react, nextjs, nodejs) mở rộng từ đây.
+
+| Mục đích | Công cụ |
+|---|---|
+| Package manager | **pnpm** (hoặc npm, thống nhất trong dự án; commit lockfile) |
+| Node version | `.nvmrc` + `"engines"` trong `package.json` (dùng bản **LTS**) |
+| Lint | **ESLint** (flat config `eslint.config.js`) |
+| Format | **Prettier** |
+| Git hooks | **Husky** + **lint-staged** |
+| Commit message | **commitlint** (Conventional Commits) |
+| Test | **Vitest** (hoặc Jest nếu framework yêu cầu) |
+| Dependency update | **Renovate** hoặc Dependabot |
+
+## Cài đặt
+
+```bash
+pnpm add -D eslint @eslint/js globals eslint-config-prettier eslint-plugin-import-x \
+  prettier husky lint-staged @commitlint/cli @commitlint/config-conventional vitest
+pnpm exec husky init
+```
+
+## `.prettierrc`
+
+```json
+{
+  "semi": true,
+  "singleQuote": true,
+  "trailingComma": "all",
+  "printWidth": 100,
+  "tabWidth": 2,
+  "arrowParens": "always",
+  "endOfLine": "lf"
+}
+```
+
+## `eslint.config.js` (JS thuần)
+
+```js
+import js from '@eslint/js';
+import globals from 'globals';
+import importX from 'eslint-plugin-import-x';
+import prettier from 'eslint-config-prettier';
+
+export default [
+  { ignores: ['dist/', 'build/', 'coverage/', '.next/', 'node_modules/'] },
+  js.configs.recommended,
+  importX.flatConfigs.recommended,
+  {
+    languageOptions: {
+      ecmaVersion: 'latest',
+      sourceType: 'module',
+      globals: { ...globals.node, ...globals.browser },
+    },
+    rules: {
+      'no-var': 'error',
+      'prefer-const': 'error',
+      eqeqeq: ['error', 'always', { null: 'ignore' }],
+      'no-console': ['warn', { allow: ['warn', 'error'] }],
+      'no-param-reassign': ['error', { props: true }],
+      'no-nested-ternary': 'error',
+      'prefer-template': 'error',
+      'object-shorthand': 'error',
+      'no-implicit-coercion': 'error',
+      curly: ['error', 'all'],
+      complexity: ['warn', 10],
+      'max-depth': ['warn', 3],
+      'max-params': ['warn', 3],
+      'import-x/no-default-export': 'warn',
+      'import-x/no-cycle': 'error',
+      'import-x/order': ['error', {
+        groups: ['builtin', 'external', 'internal', 'parent', 'sibling', 'index'],
+        'newlines-between': 'always',
+        alphabetize: { order: 'asc' },
+      }],
+    },
+  },
+  prettier, // luôn để cuối: tắt các rule xung đột với Prettier
+];
+```
+
+## Git hooks
+
+`.husky/pre-commit`
+```sh
+pnpm exec lint-staged
+```
+
+`.husky/commit-msg`
+```sh
+pnpm exec commitlint --edit "$1"
+```
+
+`package.json`
+```json
+{
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx,mjs,cjs}": ["eslint --fix", "prettier --write"],
+    "*.{json,md,yml,yaml,css,scss}": ["prettier --write"]
+  }
+}
+```
+
+`commitlint.config.js`
+```js
+export default { extends: ['@commitlint/config-conventional'] };
+```
+
+## CI: `.github/workflows/ci.yml`
+
+```yaml
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm format:check
+      - run: pnpm lint
+      - run: pnpm run --if-present typecheck
+      - run: pnpm test
+      - run: pnpm run --if-present build
+```
+
+> Kiểm tra phiên bản mới nhất của các action và package khi áp dụng.
+
+## VS Code: `.vscode/extensions.json`
+
+```json
+{
+  "recommendations": ["dbaeumer.vscode-eslint", "esbenp.prettier-vscode", "editorconfig.editorconfig"]
+}
+```

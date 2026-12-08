@@ -70,3 +70,20 @@ Ví dụ `size-limit` trong CI:
 - PR làm **vượt ngân sách** → phải tối ưu hoặc giải thích + được approve riêng.
 - Tối ưu phải đi kèm **số đo trước/sau** trong mô tả PR.
 - Không tối ưu sớm những đoạn không nằm trên đường nóng (hot path); ưu tiên code dễ đọc.
+- **Profile trước khi tối ưu**: tìm đúng chỗ chậm bằng số liệu, không đoán.
+  - Node.js: `node --cpu-prof` (mở file `.cpuprofile` bằng Chrome DevTools), `--heap-prof` cho bộ nhớ, hoặc `clinic doctor/flame`.
+  - Trình duyệt: tab Performance của DevTools, React Profiler.
+  - Go: `pprof` (xem [stacks/go/tooling.md](../stacks/go/tooling.md)).
+- **Benchmark có số liệu**: hàm nóng có benchmark (`vitest bench`, `go test -bench`); so sánh trước/sau trên cùng máy, chạy nhiều lần.
+
+## 6. Load test
+
+- Kịch bản k6 lưu trong repo: `tests/load/<luồng>.js` (ví dụ `checkout.js`), có **ngưỡng đạt/không đạt** (`thresholds`) lấy từ ngân sách ở mục 1:
+  ```js
+  export const options = {
+    stages: [{ duration: '2m', target: 200 }, { duration: '5m', target: 200 }],
+    thresholds: { http_req_duration: ['p(95)<300'], http_req_failed: ['rate<0.01'] },
+  };
+  ```
+- Chạy trên môi trường staging có dữ liệu gần thật, **không** chạy vào production khi chưa báo trước.
+- Chạy trước sự kiện lớn hoặc sau thay đổi lớn về kiến trúc; không cần chạy mỗi PR.

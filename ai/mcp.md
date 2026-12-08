@@ -12,7 +12,9 @@ MCP (Model Context Protocol) cho AI đọc và thao tác với hệ thống ngo�
 | **Sentry / log** | Đọc lỗi thật, stack trace, tần suất | Chỉ đọc |
 | **Figma** | Lấy kích thước, màu, token từ thiết kế | Chỉ đọc |
 | **Jira / Linear** | Đọc yêu cầu ticket, cập nhật trạng thái | Theo dự án |
-| **Tài liệu thư viện** (ví dụ Context7) | Tra API đúng phiên bản thay vì đoán | Không cần quyền |
+| **Tài liệu thư viện** (Context7) | Tra API **đúng phiên bản** đang dùng thay vì đoán theo dữ liệu huấn luyện cũ. Hữu ích nhất với thư viện đổi API nhanh (Next.js, TanStack, Tailwind v4, Prisma) | Không cần quyền |
+| **Framework devtools** (ví dụ `next-devtools-mcp` cho Next.js 16+) | Đọc lỗi build/runtime, route, trạng thái cache từ dev server đang chạy | Chỉ dev server local |
+| **Storybook MCP** | Tra component có sẵn, props, story trước khi viết UI mới (giảm việc AI viết lại component đã có) | Chỉ đọc, khi dự án dùng Storybook |
 
 ## 2. Cấu hình
 

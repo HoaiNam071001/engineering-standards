@@ -37,6 +37,8 @@ Cấu hình trong **branch protection** của `main` ([code-ownership.md](code-o
 | E2E luồng chính | ✅ với app có UI |
 | size-limit / Lighthouse | ✅ khi đã có ngân sách |
 | Conventional Commit cho tiêu đề PR | ✅ (squash merge dùng tiêu đề PR) |
+| Lint `Dockerfile` (hadolint) | ✅ khi repo có Dockerfile |
+| Lint `.env.example` (dotenv-linter) | ✅ khi repo có `.env.example` |
 
 ## 3. Quy tắc
 
@@ -46,6 +48,21 @@ Cấu hình trong **branch protection** của `main` ([code-ownership.md](code-o
 - Secret chỉ để trong secret store của CI (GitHub Secrets/Environments), không in ra log.
 - Build **một lần**, deploy cùng artifact lên staging rồi production (không build lại cho từng môi trường).
 - Cấu hình khác nhau giữa môi trường chỉ qua biến môi trường.
+
+Ví dụ job lint cho file hạ tầng:
+
+```yaml
+  infra-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hadolint/hadolint-action@v3.1.0     # bắt: không pin version, chạy root, apt không dọn cache...
+        with: { dockerfile: Dockerfile }
+      - uses: dotenv-linter/action-dotenv-linter@v2  # bắt: key trùng, sai format, thiếu thứ tự
+        with: { dotenv_linter_flags: --skip UnorderedKey }
+```
+
+> Kiểm tra phiên bản mới nhất của các action khi áp dụng.
 
 ## 4. Preview deploy
 

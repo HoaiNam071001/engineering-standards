@@ -101,17 +101,46 @@ Ngoài [core/security.md](../../core/security.md):
 
 ## 10. Graceful shutdown
 
-```ts
-// NestJS
-app.enableShutdownHooks();
+Khi deploy hoặc scale down, nền tảng (Kubernetes, ECS, Docker) gửi `SIGTERM` rồi chờ một khoảng (Kubernetes mặc định 30 giây) trước khi giết hẳn. Trong khoảng đó app phải làm **đủ 4 bước theo thứ tự**, nếu không request đang chạy sẽ bị cắt giữa chừng:
 
-// Express
-process.on('SIGTERM', async () => {
-  server.close();
-  await Promise.all([db.$disconnect(), redis.quit(), queue.close()]);
-  process.exit(0);
-});
+1. **Báo không sẵn sàng**: `/health/ready` trả `503` để load balancer ngừng gửi request mới. Chờ vài giây cho load balancer kịp nhận ra.
+2. **Ngừng nhận kết nối mới**: `server.close()`.
+3. **Chờ request đang chạy xong**, có **timeout** (nhỏ hơn thời gian chờ của nền tảng); worker thì ngừng lấy job mới và chờ job hiện tại.
+4. **Đóng kết nối**: DB, Redis, queue, flush log/trace. Rồi thoát.
+
+```ts
+// src/shutdown.ts (Express / Node thuần)
+import { setTimeout as sleep } from 'node:timers/promises';
+
+let shuttingDown = false;
+export const isShuttingDown = () => shuttingDown;   // /health/ready trả 503 khi true
+
+export function registerGracefulShutdown(server: Server) {
+  const shutdown = async (signal: string) => {
+    if (shuttingDown) return;
+    shuttingDown = true;
+    logger.info({ signal }, 'Shutdown started');
+
+    const forceExit = setTimeout(() => {
+      logger.error('Shutdown timed out, forcing exit');
+      process.exit(1);
+    }, SHUTDOWN_TIMEOUT_MS).unref();                    // ví dụ 25s, nhỏ hơn 30s của Kubernetes
+
+    await sleep(READINESS_DRAIN_MS);                     // 1. ví dụ 5s cho LB ngừng gửi request
+    await new Promise((resolve) => server.close(resolve)); // 2 + 3. ngừng nhận, chờ request đang chạy
+    await Promise.allSettled([queue.close(), db.$disconnect(), redis.quit()]); // 4.
+
+    clearTimeout(forceExit);
+    process.exit(0);
+  };
+  process.on('SIGTERM', () => void shutdown('SIGTERM'));
+  process.on('SIGINT', () => void shutdown('SIGINT'));
+}
 ```
+
+NestJS: `app.enableShutdownHooks()`, readiness bằng `@nestjs/terminus`, đóng tài nguyên trong `onApplicationShutdown()` của từng provider; bước 1 (trả 503 rồi chờ) đặt trong `beforeApplicationShutdown()`.
+
+Kiểm tra: chạy tải nhỏ liên tục rồi deploy/restart; không được có request lỗi.
 
 ## 11. NestJS riêng
 

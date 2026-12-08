@@ -85,3 +85,20 @@ const buttonVariants = cva('inline-flex items-center rounded-md font-medium focu
 - Inline `style` chỉ cho giá trị động tính lúc chạy (vị trí, phần trăm tiến độ).
 - `z-index` dùng thang có tên (token `z-dropdown`, `z-modal`, `z-toast`), không `z-[9999]`.
 - Animation tôn trọng `motion-reduce:` ([core/accessibility.md](../../core/accessibility.md#màu--hiển-thị)).
+- Màu hex trong class (`bg-[#fff]`) bị lint chặn: xem [tooling.md](tooling.md#eslint-thêm-vào-config-ts).
+
+## 6. Theme: mọi theme có đủ cùng một bộ token
+
+Mỗi theme (light, dark, theme theo brand) phải định nghĩa **đủ mọi token** mà theme mặc định có. Thiếu một token, theme đó sẽ âm thầm dùng giá trị của theme khác (ví dụ chữ tối trên nền tối) mà không ai phát hiện cho tới khi người dùng báo.
+
+- Giữ danh sách token trong một file (ví dụ `src/styles/tokens.ts` liệt kê tên token) và một test nhỏ kiểm tra mỗi khối theme trong CSS có đủ các tên đó.
+- Thêm token mới = thêm vào **mọi** theme trong cùng PR.
+- Kiểm tra bằng mắt cả hai chế độ (xem quy tắc dark mode ở trên); có visual regression thì chụp cả hai.
+
+## 7. Component sinh từ shadcn/ui thuộc về dự án
+
+shadcn/ui **copy mã nguồn** vào `src/components/ui/`, không phải thư viện cài qua npm. Sau khi sinh ra, file đó là code của dự án:
+
+- Được sửa thoải mái cho hợp design system; review và test như code khác.
+- **Không chạy lại** `shadcn add <component> --overwrite` cho component đã sửa: lệnh này ghi đè thay đổi của dự án. Muốn lấy bản mới thì xem diff bằng tay rồi áp phần cần.
+- Ghi chú ở đầu file nếu đã sửa khác bản gốc đáng kể, để người sau biết không được ghi đè.

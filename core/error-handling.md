@@ -53,6 +53,9 @@
 
 - Dùng **structured logging** (JSON), ví dụ `pino`. Không dùng `console.log` trong code production.
 - Mỗi log có: `level`, `message`, `timestamp`, `requestId`/`traceId`, và context liên quan.
+- **Ghi log ra stdout/stderr**, không để app tự ghi file hay tự xoay vòng file log. Việc gom, lưu và tìm kiếm log là của hạ tầng (Docker/Kubernetes, CloudWatch, Loki, Datadog...). Cảnh báo cũng đi qua hệ thống alerting, app không tự gửi Slack/SMS.
+- **Truyền mã tương quan (correlation id)** xuyên suốt: nhận `traceparent`/`x-request-id` từ request vào (hoặc tạo mới), gắn vào mọi log, **chuyển tiếp** trong header khi gọi service khác và trong metadata của message gửi vào queue. Consumer đọc lại mã đó để log cùng một chuỗi. Dùng OpenTelemetry thì việc này phần lớn được làm tự động.
+- Log kèm `userId`/`tenantId` để tra cứu theo người dùng, **không kèm** email, số điện thoại hay dữ liệu cá nhân khác.
 - Log level:
 
 | Level | Khi nào |

@@ -27,7 +27,8 @@ my-next-app/
 │   │       ├── components/           # Server & Client components của feature
 │   │       ├── server/               # 'server-only'
 │   │       │   ├── queries.ts        # đọc dữ liệu (DAL), có kiểm tra auth
-│   │       │   ├── actions.ts        # Server Actions
+│   │       │   ├── actions.ts        # Server Actions (nơi DUY NHẤT có 'use server')
+│   │       │   ├── tags.ts           # cache tag của feature
 │   │       │   └── service.ts        # nghiệp vụ (nếu full-stack)
 │   │       ├── api/                  # (tuỳ chọn) hook TanStack Query cho client
 │   │       ├── schemas.ts            # Zod schema (dùng cả client & server)

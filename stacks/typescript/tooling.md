@@ -127,6 +127,18 @@ export default tseslint.config(
 
 `typecheck` phải chạy trong CI (đã có trong workflow ở [javascript/tooling.md](../javascript/tooling.md#ci-githubworkflowsciyml)).
 
+## Tuỳ chọn: `ts-reset`
+
+[`@total-typescript/ts-reset`](https://github.com/total-typescript/ts-reset) sửa một số type mặc định quá lỏng của TypeScript, ví dụ `JSON.parse` và `response.json()` trả `unknown` thay vì `any`, `.filter(Boolean)` loại được `undefined` khỏi type.
+
+```ts
+// src/reset.d.ts
+import '@total-typescript/ts-reset';
+```
+
+- Hợp với **ứng dụng**. **Không** dùng trong thư viện publish lên npm (nó đổi type global của người dùng thư viện).
+- Bật trong dự án cũ sẽ lộ ra nhiều lỗi type (vốn là lỗi thật bị `any` che); sửa dần.
+
 ## Validate runtime
 
 ```bash

@@ -71,12 +71,47 @@ import { PostgreSqlContainer } from '@testcontainers/postgresql';
 import { execSync } from 'node:child_process';
 
 export async function startTestDb() {
-  const container = await new PostgreSqlContainer('postgres:17-alpine').start();
+  const container = await new PostgreSqlContainer('postgres:17-alpine')
+    // DB test không cần an toàn khi mất điện → tắt ghi đĩa đồng bộ, chạy nhanh hơn nhiều
+    .withCommand(['postgres', '-c', 'fsync=off', '-c', 'synchronous_commit=off', '-c', 'full_page_writes=off'])
+    .withTmpFs({ '/var/lib/postgresql/data': 'rw' })   // dữ liệu nằm trong RAM (đường dẫn khác với image postgres 18+)
+    .start();
   process.env.DATABASE_URL = container.getConnectionUri();
   execSync('pnpm prisma migrate deploy', { env: process.env });
   return container;
 }
 ```
+
+- **Dùng đúng loại DB như production.** Không thay PostgreSQL bằng SQLite hay DB in-memory (pg-mem) khi test: khác biệt về kiểu dữ liệu, ràng buộc, transaction, JSON, lock sẽ để lọt bug. Muốn nhanh thì chỉnh DB thật như trên, khởi động container **một lần** cho cả lượt chạy (Vitest `globalSetup`), không phải mỗi file.
+- **Server test chạy trong cùng process với test, trên port ngẫu nhiên** (port `0`, hệ điều hành tự cấp), để chạy song song nhiều worker không đụng port và debug được bằng breakpoint:
+  ```ts
+  // NestJS
+  const app = moduleRef.createNestApplication();
+  await app.init();
+  const res = await request(app.getHttpServer()).get('/orders');   // supertest tự dùng port ngẫu nhiên
+
+  // Cần URL thật (ví dụ cho client HTTP khác):
+  await app.listen(0);
+  const baseUrl = await app.getUrl();
+  ```
+- **Chặn mọi request mạng ra ngoài** khi chạy test: test không được phụ thuộc internet hay dịch vụ thật; request nào chưa được mock phải làm test **lỗi ngay**, không âm thầm gọi ra ngoài.
+  ```ts
+  // test/setup.ts (setupFiles)
+  import { setupServer } from 'msw/node';
+
+  export const mswServer = setupServer();
+  beforeAll(() => mswServer.listen({
+    onUnhandledRequest(req, print) {
+      const { hostname } = new URL(req.url);
+      if (hostname === '127.0.0.1' || hostname === 'localhost') return;   // server test của chính mình
+      print.error();                                                       // còn lại: lỗi
+    },
+  }));
+  afterEach(() => mswServer.resetHandlers());
+  afterAll(() => mswServer.close());
+  ```
+  Dùng nock thì tương đương: `nock.disableNetConnect(); nock.enableNetConnect('127.0.0.1');`. Các công cụ này chỉ chặn HTTP; kết nối DB/Redis (TCP) không bị ảnh hưởng. Khởi động Testcontainers trong `globalSetup` (chạy trước, tách khỏi phần chặn mạng).
+- Nguyên tắc chung về dữ liệu test, 5 đầu ra cần kiểm tra, test message queue: xem [core/testing.md](../../core/testing.md#test-backend-kiểm-tra-đủ-5-đầu-ra).
 
 ## Local dev: `docker-compose.yml`
 

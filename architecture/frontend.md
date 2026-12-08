@@ -109,8 +109,37 @@ Lợi ích:
 | **Form state** | input form | **React Hook Form + Zod** |
 | **Local UI state** | mở/đóng modal, hover | `useState` |
 | **Global client state** | theme, giỏ hàng offline, user session phía client | **Zustand** hoặc Context (ít thay đổi). Giữ càng nhỏ càng tốt |
+| **Persistent state** (còn lại sau khi tải lại trang) | theme đã chọn, cột bảng đã ẩn, bản nháp form | `localStorage` qua **một helper** có schema + version (xem dưới). Không lưu token hay dữ liệu nhạy cảm |
 
 > Phần lớn "global state" thực ra là server state. Dùng TanStack Query đúng cách sẽ xoá được 80% store.
+
+Persistent state: không gọi `localStorage` rải rác. Dữ liệu cũ trong trình duyệt người dùng có thể sai định dạng sau khi bạn đổi code, nên phải **validate khi đọc** và có **version**:
+
+```ts
+// lib/storage.ts
+export function createStorage<T>(key: string, schema: z.ZodType<T>, fallback: T, version = 1) {
+  const fullKey = `app:${key}:v${version}`;     // đổi cấu trúc → tăng version, key cũ bị bỏ qua
+  return {
+    get(): T {
+      try {
+        const raw = localStorage.getItem(fullKey);
+        if (!raw) return fallback;
+        const parsed = schema.safeParse(JSON.parse(raw));
+        return parsed.success ? parsed.data : fallback;
+      } catch {
+        return fallback;                         // SSR, chế độ riêng tư, JSON hỏng
+      }
+    },
+    set(value: T) {
+      try { localStorage.setItem(fullKey, JSON.stringify(value)); } catch { /* đầy bộ nhớ: bỏ qua */ }
+    },
+  };
+}
+
+export const tableColumnsStorage = createStorage('orders-columns', z.array(z.string()), []);
+```
+
+Zustand có middleware `persist` (có `version` + `migrate`) cũng đạt yêu cầu này.
 
 ## Gọi API
 
@@ -143,6 +172,18 @@ Lợi ích:
 - Ảnh: đúng kích thước, định dạng hiện đại (WebP/AVIF), lazy load (`next/image`).
 - Danh sách dài → virtualization (`@tanstack/react-virtual`).
 - Đo trước khi tối ưu: React DevTools Profiler, Lighthouse, Web Vitals. Không rải `useMemo`/`useCallback` khắp nơi khi chưa đo.
+
+## Trình duyệt hỗ trợ
+
+Ghi rõ danh sách trình duyệt hỗ trợ trong `package.json` để công cụ build, Autoprefixer, Babel/SWC và lint dùng chung một nguồn:
+
+```json
+{ "browserslist": ["defaults and supports es6-module", "not dead"] }
+```
+
+- Chỉnh theo người dùng thật (xem analytics); ví dụ app nội bộ chỉ cần 2 phiên bản Chrome/Edge gần nhất.
+- Ghi chính sách vào README: trình duyệt nào được test, trình duyệt nào "chạy được nhưng không cam kết".
+- Dùng API web mới (ví dụ `Array.prototype.toSorted`, CSS `:has`) thì kiểm tra trên [caniuse](https://caniuse.com/) với danh sách này; có thể bật `eslint-plugin-compat` để lint báo.
 
 ## Accessibility (a11y) tối thiểu
 

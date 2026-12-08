@@ -200,7 +200,21 @@ export function categoryColor(category: string): (typeof CATEGORY_PALETTE)[numbe
 
 Ngoại lệ: khi ánh xạ mang **ý nghĩa nghiệp vụ** (trạng thái `CANCELLED` phải màu đỏ), dùng `Record<Type, ...>` viết tường minh để TypeScript bắt thiếu mục.
 
-## 5. Ép bằng tool
+## 5. Code generator: tạo module mới theo khuôn
+
+Khi đã có ≥ 3 feature/module cùng cấu trúc, tạo **generator** để module mới sinh ra đúng chuẩn ngay từ đầu (đúng folder, đúng tên file, có sẵn test và export):
+
+```bash
+pnpm gen feature orders     # tạo src/features/orders/{api,components,hooks,...}, index.ts, test mẫu
+pnpm gen module payments    # BE: controller, service, repository, dto, module, test
+```
+
+- Công cụ: [plop](https://plopjs.com/), [hygen](https://www.hygen.io/), `nest g resource` (NestJS), hoặc một script nhỏ copy folder mẫu.
+- **Chỉ làm khi kiến trúc đã ổn định.** Generator viết quá sớm sẽ nhân bản một cấu trúc chưa đúng.
+- Khuôn mẫu là code thật trong repo (`templates/feature/`), được lint và review như code khác.
+- Kết hợp với skill AI `/new-feature` (xem [ai/skills-and-subagents.md](../ai/skills-and-subagents.md)): skill gọi generator rồi điền nghiệp vụ, thay vì để AI tự tạo cấu trúc mỗi lần mỗi khác.
+
+## 6. Ép bằng tool
 
 Cấu hình đầy đủ ở [stacks/javascript/tooling.md](../stacks/javascript/tooling.md) và [stacks/typescript/tooling.md](../stacks/typescript/tooling.md):
 

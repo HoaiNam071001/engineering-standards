@@ -5,7 +5,8 @@ Cấu hình **nền** cho mọi dự án JS/TS. Các stack khác (typescript, re
 | Mục đích | Công cụ |
 |---|---|
 | Package manager | **pnpm** (hoặc npm, thống nhất trong dự án; commit lockfile) |
-| Node version | `.nvmrc` + `"engines"` trong `package.json` (dùng bản **LTS**) |
+| Node version | `.nvmrc` + `"engines"` trong `package.json` (dùng bản **LTS**); hoặc **mise** (xem [Cố định phiên bản công cụ](#cố-định-phiên-bản-công-cụ)) |
+| Package manager version | Trường `"packageManager": "pnpm@x.y.z"` trong `package.json` (Corepack đọc trường này) |
 | Lint | **ESLint** (flat config `eslint.config.js`); hoặc **Oxlint** (xem bên dưới) |
 | Format | **Prettier** |
 | Git hooks | **Husky** + **lint-staged** |
@@ -17,6 +18,7 @@ Cấu hình **nền** cho mọi dự án JS/TS. Các stack khác (typescript, re
 
 ```bash
 pnpm add -D eslint @eslint/js globals eslint-config-prettier eslint-plugin-import-x \
+  @eslint-community/eslint-plugin-eslint-comments @vitest/eslint-plugin \
   prettier husky lint-staged @commitlint/cli @commitlint/config-conventional vitest
 pnpm exec husky init
 ```
@@ -41,12 +43,19 @@ pnpm exec husky init
 import js from '@eslint/js';
 import globals from 'globals';
 import importX from 'eslint-plugin-import-x';
+import comments from '@eslint-community/eslint-plugin-eslint-comments/configs';
+import vitest from '@vitest/eslint-plugin';
 import prettier from 'eslint-config-prettier';
 
 export default [
   { ignores: ['dist/', 'build/', 'coverage/', '.next/', 'node_modules/'] },
   js.configs.recommended,
   importX.flatConfigs.recommended,
+  comments.recommended,
+  {
+    // eslint-disable không còn tác dụng → báo lỗi để xoá
+    linterOptions: { reportUnusedDisableDirectives: 'error' },
+  },
   {
     languageOptions: {
       ecmaVersion: 'latest',
@@ -73,6 +82,18 @@ export default [
       'no-magic-numbers': ['warn', {
         ignore: [-1, 0, 1, 2, 100], ignoreArrayIndexes: true, ignoreDefaultValues: true,
       }],
+      // Mỗi eslint-disable phải ghi lý do: // eslint-disable-next-line no-console -- log khởi động
+      '@eslint-community/eslint-comments/require-description': 'error',
+      // Không import ngược ra thư mục cha: dùng alias @/ (hoặc ./ trong cùng feature)
+      'no-restricted-imports': ['error', { patterns: [{
+        group: ['../*'],
+        message: 'Không import bằng "../". Dùng "@/..." (alias trỏ tới src/), hoặc "./" nếu cùng thư mục. Xem core/code-organization.md.',
+      }] }],
+      // Chỉ đọc biến môi trường qua module env đã validate
+      'no-restricted-properties': ['error', {
+        object: 'process', property: 'env',
+        message: 'Không đọc process.env trực tiếp. Import { env } from "@/config/env" (đã validate bằng Zod).',
+      }],
       'import-x/no-default-export': 'warn',
       'import-x/no-cycle': 'error',
       'import-x/order': ['error', {
@@ -88,9 +109,79 @@ export default [
       '**/constants.{js,ts}', '**/migrations/**', '**/i18n/**', '**/locales/**'],
     rules: { 'max-lines': 'off', 'max-lines-per-function': 'off', 'no-magic-numbers': 'off' },
   },
+  {
+    // Nơi duy nhất được đọc process.env
+    files: ['**/config/env.*', '**/config/server-env.*', '**/*.config.*'],
+    rules: { 'no-restricted-properties': 'off' },
+  },
+  {
+    // Lint cho chính code test
+    files: ['**/*.test.*', '**/*.spec.*'],
+    plugins: { vitest },
+    rules: {
+      ...vitest.configs.recommended.rules,
+      'vitest/no-focused-tests': 'error',   // cấm .only lọt vào commit
+      'vitest/no-disabled-tests': 'warn',   // .skip phải có lý do và ticket
+      'vitest/expect-expect': 'error',      // test không có expect là test giả
+    },
+  },
   prettier, // luôn để cuối: tắt các rule xung đột với Prettier
 ];
 ```
+
+> ⚠️ Trong flat config, **cùng một rule** (ví dụ `no-restricted-imports`) khai báo ở nhiều object thì object sau **ghi đè toàn bộ** options của object trước, không gộp. Stack con (react, nextjs) thêm pattern mới thì phải chép lại cả pattern ở đây vào cùng một chỗ.
+
+### Thông báo lint phải nói cách sửa
+
+Rule chặn một pattern (`no-restricted-imports`, `no-restricted-syntax`, `no-restricted-properties`) **luôn có `message`** nói: làm gì thay thế, và tài liệu nào giải thích. Người mới và AI agent đọc output lint là tự sửa được, không cần hỏi:
+
+```js
+'no-restricted-syntax': ['error', {
+  selector: "CallExpression[callee.name='fetch']",
+  message: 'Không gọi fetch trực tiếp trong component. Dùng apiClient trong features/<x>/api/. Xem architecture/frontend.md#gọi-api',
+}],
+```
+
+❌ `message: 'Not allowed'` ✅ `message: 'Không dùng X. Dùng Y vì Z. Xem <file>'`
+
+### Script lint: không chấp nhận warning
+
+```json
+{ "scripts": { "lint": "eslint . --max-warnings 0" } }
+```
+
+Warning không bị chặn sẽ tích tụ đến mức không ai đọc. Rule nào chỉ muốn "nhắc" thì để `warn` khi chạy trong editor, còn CI vẫn chặn. Với code cũ có quá nhiều warning: tạm dùng `--max-warnings <số hiện tại>` rồi giảm dần.
+
+### Tuỳ chọn: cấm hẳn comment `eslint-disable`
+
+Đội dùng AI nhiều có thể chặt hơn: tắt hoàn toàn comment trong code, mọi ngoại lệ phải khai báo trong `eslint.config.js` (được review như code):
+
+```js
+{ linterOptions: { noInlineConfig: true, reportUnusedDisableDirectives: 'error' } }
+```
+
+Ưu: không ai (kể cả AI) "lách" rule bằng một dòng comment. Nhược: ngoại lệ một dòng phải khai báo theo file. Chỉ bật khi team đồng ý.
+
+### Import vòng tròn trong CI
+
+`import-x/no-cycle` chậm trên repo lớn. Có thể giới hạn độ sâu (`{ maxDepth: 3 }`) ở editor và kiểm tra đầy đủ bằng **madge** trong CI:
+
+```json
+{ "scripts": { "check:cycles": "madge --circular --extensions ts,tsx src" } }
+```
+
+## Cố định phiên bản công cụ
+
+Mọi người và CI phải dùng **cùng** phiên bản Node và package manager. Cách tối thiểu: `.nvmrc` + `"engines"` + `"packageManager"`. Cách gọn hơn, quản lý nhiều công cụ trong một file: [mise](https://mise.jdx.dev/):
+
+```toml
+# mise.toml
+[tools]
+node = "22"
+pnpm = "10"
+```
+
+`mise install` cài đúng phiên bản; CI dùng `jdx/mise-action`. Repo có cả Go/Python thì khai báo chung trong file này.
 
 ## Lựa chọn thay thế: Oxlint
 
@@ -179,6 +270,7 @@ jobs:
       - run: pnpm format:check
       - run: pnpm lint
       - run: pnpm run --if-present typecheck
+      - run: pnpm run --if-present check:cycles
       - run: pnpm test
       - run: pnpm run --if-present build
 ```

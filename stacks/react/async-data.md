@@ -51,6 +51,14 @@ const { data } = useSearch(debouncedKeyword);
 
 Thời gian debounce là **constant** (`SEARCH_DEBOUNCE_MS`), không hardcode.
 
+> `useDeferredValue` **không thay được** debounce cho request mạng: nó chỉ hoãn việc render lại, mỗi ký tự vẫn tạo một query key mới và một request. Dùng `useDeferredValue` cho việc lọc/vẽ lại nặng **ở client**; dùng debounce khi giá trị đi vào request.
+
+### Timer: không dùng để "chờ state"
+
+- ❌ `setTimeout(() => doSomething(), 100)` để "đợi state cập nhật xong" hay "đợi DOM render": đây là che lỗi bằng may rủi, chạy chậm trên máy yếu sẽ hỏng. Đọc giá trị mới trực tiếp, dùng `useEffect` theo dependency, hoặc `flushSync` trong trường hợp hiếm cần DOM ngay.
+- Timer có chủ đích (polling, delay hiện thông báo, đếm ngược) → dùng **hook có tên** trong `src/hooks/` (`useInterval`, `useTimeout`, `useDebouncedValue`) có dọn dẹp khi unmount, không gọi `setTimeout`/`setInterval` trần trong component.
+- Polling dữ liệu server → `refetchInterval` của TanStack Query thay vì tự viết interval.
+
 ## 3. Chống gửi 2 lần (double submit)
 
 - Disable nút submit khi `isPending` và hiển thị trạng thái đang xử lý.

@@ -58,6 +58,14 @@ const total = items.reduce((sum, item) => sum + item.price, 0);
 
 - Đặt state ở component **thấp nhất** cần nó.
 - State phụ thuộc nhau, chuyển trạng thái phức tạp → `useReducer`.
+- Giá trị khởi tạo **tốn kém** (đọc `localStorage`, parse dữ liệu lớn) → truyền **hàm** để chỉ chạy một lần:
+  ```tsx
+  // ❌ readDraft() chạy lại ở MỌI lần render, kết quả bị bỏ đi
+  const [draft, setDraft] = useState(readDraft());
+  // ✅ chỉ chạy ở lần render đầu
+  const [draft, setDraft] = useState(() => readDraft());
+  ```
+  Giá trị rẻ (`0`, `''`, `[]`) không cần.
 
 ## 4. `useEffect`: dùng ít nhất có thể
 

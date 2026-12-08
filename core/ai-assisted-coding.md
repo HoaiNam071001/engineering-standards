@@ -2,6 +2,7 @@
 
 AI (Claude, Copilot, Cursor...) giúp viết nhanh hơn, nhưng **người commit chịu trách nhiệm** cho mọi dòng code, như thể tự viết.
 Tiết kiệm token khi debug: xem [debugging.md](debugging.md#phần-b-debug-cùng-ai-tiết-kiệm-token).
+Thiết lập công cụ AI (CLAUDE.md, hook, skill, subagent, MCP) và quy trình giao việc: xem [ai/](../ai/README.md).
 
 ## 1. Trách nhiệm
 

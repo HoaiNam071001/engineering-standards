@@ -42,6 +42,8 @@ engineering-standards/
 │   ├── nextjs/
 │   └── nodejs/
 ├── process/               # Quy trình: DoD, CI/CD, release, CODEOWNERS, tech debt, onboarding, incident
+├── ai/                    # Tiêu chuẩn làm việc với AI: codebase sẵn sàng cho AI, CLAUDE.md/AGENTS.md,
+│                          #   skill & subagent, hook & quyền, MCP, quy trình giao việc
 ├── skills/                # Skill cho Claude / AI agent (xem skills/README.md)
 │   ├── engineering-standards/ # Áp dụng bộ chuẩn khi code / review / debug
 │   └── learn-from-repo/       # Học quy chuẩn từ repo bên ngoài
@@ -49,8 +51,11 @@ engineering-standards/
 │   └── external-repos.md  # Repo chuyên biệt theo loại dự án (web, BE, mobile, AI skill...)
 ├── templates/
 │   ├── CLAUDE.template.md # Mẫu CLAUDE.md cho từng dự án (copy và đổi tên thành CLAUDE.md)
-│   └── project-skill/     # Mẫu SKILL.md cho skill riêng của dự án
-└── scripts/new-stack.sh   # Tạo folder stack mới từ template
+│   ├── project-skill/     # Mẫu SKILL.md cho skill riêng của dự án
+│   └── claude-setup/      # Bộ .claude/ mẫu: settings, hook, subagent, rule (cài bằng scripts/setup-ai.sh)
+└── scripts/
+    ├── new-stack.sh       # Tạo folder stack mới từ template
+    └── setup-ai.sh        # Cài bộ cấu hình AI mẫu vào một dự án
 ```
 
 ## Cách dùng
@@ -59,7 +64,8 @@ engineering-standards/
 2. **Đọc folder stack** của dự án (ví dụ `stacks/react/` + `stacks/typescript/`).
    Một dự án có thể dùng nhiều stack cùng lúc.
 3. **Copy cấu hình tool** từ `stacks/<stack>/tooling.md` vào dự án.
-4. **Ghi lại quyết định kiến trúc quan trọng** bằng ADR trong dự án (mẫu tại `architecture/adr/`).
+4. **Thiết lập AI cho dự án**: `./scripts/setup-ai.sh <dự-án>` rồi đọc [ai/README.md](ai/README.md).
+5. **Ghi lại quyết định kiến trúc quan trọng** bằng ADR trong dự án (mẫu tại `architecture/adr/`).
 
 ### Thứ tự ưu tiên khi có mâu thuẫn
 

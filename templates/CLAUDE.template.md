@@ -3,7 +3,7 @@
 <!--
 Mẫu cho từng dự án: copy file này vào root dự án và đổi tên thành CLAUDE.md (hoặc AGENTS.md cho agent khác).
 File mẫu cố ý KHÔNG tên CLAUDE.md để Claude Code không nạp nó như hướng dẫn thật trong repo này.
-Giữ NGẮN (≤ ~100 dòng): file này được nạp vào mọi phiên, mỗi dòng đều tốn token.
+Giữ NGẮN (dưới 200 dòng, càng ngắn càng tốt): file này được nạp vào mọi phiên, mỗi dòng đều tốn token.
 Chỉ ghi điều AI không tự suy ra được nhanh từ code. Mỗi quy tắc nên kèm "vì sao".
 Xoá các mục không dùng.
 -->

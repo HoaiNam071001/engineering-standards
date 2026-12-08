@@ -1,0 +1,118 @@
+# typescript: Tooling
+
+Mở rộng từ [javascript/tooling.md](../javascript/tooling.md).
+
+## `tsconfig.json` base (strict)
+
+```json
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2023"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "exactOptionalPropertyTypes": false,
+    "forceConsistentCasingInFileNames": true,
+
+    "baseUrl": ".",
+    "paths": { "@/*": ["./src/*"] }
+  },
+  "include": ["src"],
+  "exclude": ["node_modules", "dist"]
+}
+```
+
+Ghi chú:
+- **Frontend (Vite/Next.js)**: thêm `"lib": ["ES2023", "DOM", "DOM.Iterable"]`, `"jsx": "react-jsx"` (Next.js tự cấu hình `"jsx": "preserve"`), `"noEmit": true`.
+- **Backend Node.js** chạy ESM trực tiếp bằng `tsc`: dùng `"module": "NodeNext"`, `"moduleResolution": "NodeNext"`. Nếu build bằng bundler (`tsup`, SWC, NestJS CLI) thì giữ `Bundler` hoặc theo hướng dẫn của tool.
+- NestJS cần thêm `"experimentalDecorators": true`, `"emitDecoratorMetadata": true` và thường dùng `"module": "CommonJS"`. Xem [nodejs/tooling.md](../nodejs/tooling.md).
+
+## typescript-eslint
+
+```bash
+pnpm add -D typescript typescript-eslint
+```
+
+```js
+// eslint.config.js
+import js from '@eslint/js';
+import tseslint from 'typescript-eslint';
+import importX from 'eslint-plugin-import-x';
+import prettier from 'eslint-config-prettier';
+
+export default tseslint.config(
+  { ignores: ['dist/', 'build/', 'coverage/', '.next/', 'node_modules/'] },
+  js.configs.recommended,
+  ...tseslint.configs.strictTypeChecked,
+  ...tseslint.configs.stylisticTypeChecked,
+  importX.flatConfigs.recommended,
+  importX.flatConfigs.typescript,
+  {
+    languageOptions: {
+      parserOptions: { projectService: true, tsconfigRootDir: import.meta.dirname },
+    },
+    rules: {
+      // từ javascript/tooling.md
+      'no-console': ['warn', { allow: ['warn', 'error'] }],
+      'no-param-reassign': ['error', { props: true }],
+      'no-nested-ternary': 'error',
+      eqeqeq: ['error', 'always', { null: 'ignore' }],
+      curly: ['error', 'all'],
+      complexity: ['warn', 10],
+      'max-depth': ['warn', 3],
+      'import-x/no-cycle': 'error',
+      'import-x/no-default-export': 'warn',
+
+      // riêng TS
+      '@typescript-eslint/no-explicit-any': 'error',
+      '@typescript-eslint/consistent-type-definitions': ['error', 'type'],
+      '@typescript-eslint/consistent-type-imports': ['error', { fixStyle: 'inline-type-imports' }],
+      '@typescript-eslint/explicit-module-boundary-types': 'warn',
+      '@typescript-eslint/no-floating-promises': 'error',
+      '@typescript-eslint/no-misused-promises': 'error',
+      '@typescript-eslint/switch-exhaustiveness-check': 'error',
+      '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
+      '@typescript-eslint/naming-convention': [
+        'error',
+        { selector: 'typeLike', format: ['PascalCase'] },
+        { selector: 'interface', format: ['PascalCase'], custom: { regex: '^I[A-Z]', match: false } },
+      ],
+      'no-restricted-syntax': ['error', { selector: 'TSEnumDeclaration', message: 'Dùng union literal hoặc `as const` thay cho enum.' }],
+    },
+  },
+  {
+    files: ['**/*.js', '**/*.mjs', '**/*.cjs'],
+    ...tseslint.configs.disableTypeChecked,
+  },
+  prettier,
+);
+```
+
+## Script
+
+```json
+{ "scripts": { "typecheck": "tsc --noEmit" } }
+```
+
+`typecheck` phải chạy trong CI (đã có trong workflow ở [javascript/tooling.md](../javascript/tooling.md#ci-githubworkflowsciyml)).
+
+## Validate runtime
+
+```bash
+pnpm add zod
+```
+
+TypeScript chỉ kiểm tra lúc compile. Dữ liệu vào lúc runtime (API response, request body, env, localStorage) **phải** validate bằng Zod.

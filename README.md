@@ -1,0 +1,79 @@
+# Engineering Standards
+
+Bộ tiêu chuẩn code và kiến trúc dùng chung cho mọi dự án, tập trung vào hệ sinh thái **JavaScript / TypeScript**.
+Mục tiêu: dự án mới khởi động nhanh, code nhất quán, review dễ, và bộ chuẩn tự lớn dần theo thời gian.
+
+## Cấu trúc
+
+```
+engineering-standards/
+├── core/                  # Nguyên tắc chung, áp dụng cho MỌI stack
+│   ├── principles.md      # Clean Code, SOLID, KISS, YAGNI
+│   ├── naming.md          # Quy tắc đặt tên
+│   ├── error-handling.md  # Xử lý lỗi & logging
+│   ├── testing.md         # Chiến lược test
+│   ├── security.md        # Bảo mật cơ bản
+│   ├── code-review.md     # Quy trình & checklist review
+│   └── git.md             # Branch, commit, PR
+├── architecture/          # Kiến trúc dùng chung FE / BE / hệ thống
+│   ├── system-overview.md # Bức tranh tổng thể, chọn mô hình theo quy mô
+│   ├── frontend.md        # Feature-based, state, gọi API
+│   ├── backend.md         # Layered → Clean/Hexagonal, modular monolith
+│   ├── api-design.md      # Chuẩn REST API, định dạng lỗi, phân trang
+│   ├── monorepo.md        # Chia sẻ type/schema giữa FE và BE
+│   └── adr/               # Architecture Decision Records
+├── stacks/                # Chuẩn RIÊNG cho từng stack, mỗi stack 1 folder
+│   ├── _template/         # Khuôn để tạo stack mới
+│   ├── javascript/
+│   ├── typescript/
+│   ├── react/
+│   ├── nextjs/
+│   └── nodejs/
+├── skills/                # Skill cho Claude / AI agent áp dụng bộ chuẩn (xem skills/README.md)
+└── scripts/new-stack.sh   # Tạo folder stack mới từ template
+```
+
+## Cách dùng
+
+1. **Đọc `core/` trước**: đây là luật chung, stack nào cũng phải theo.
+2. **Đọc folder stack** của dự án (ví dụ `stacks/react/` + `stacks/typescript/`).
+   Một dự án có thể dùng nhiều stack cùng lúc.
+3. **Copy cấu hình tool** từ `stacks/<stack>/tooling.md` vào dự án.
+4. **Ghi lại quyết định kiến trúc quan trọng** bằng ADR trong dự án (mẫu tại `architecture/adr/`).
+
+### Thứ tự ưu tiên khi có mâu thuẫn
+
+`stacks/<stack>/` > `core/` > thói quen cá nhân.
+Chuẩn riêng của stack được phép ghi đè chuẩn chung, nhưng phải nói rõ lý do.
+
+## Thêm stack mới
+
+```bash
+./scripts/new-stack.sh vue
+```
+
+Lệnh trên tạo `stacks/vue/` từ `stacks/_template/` và thêm stack vào bảng bên dưới. Xem chi tiết trong [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Danh sách stack
+
+| Stack | Mô tả | Dựa trên |
+|---|---|---|
+| [javascript](stacks/javascript/) | JS thuần (ES2022+), nền cho mọi stack JS | airbnb/javascript, clean-code-javascript |
+| [typescript](stacks/typescript/) | Quy tắc TS, dùng kèm mọi stack JS | Google TS Style Guide, typescript-eslint |
+| [react](stacks/react/) | React SPA (Vite) | alan2207/bulletproof-react |
+| [nextjs](stacks/nextjs/) | Next.js App Router | Next.js docs, bulletproof-react |
+| [nodejs](stacks/nodejs/) | Backend Node.js (Express / NestJS) | goldbergyoni/nodebestpractices, domain-driven-hexagon |
+
+<!-- STACK-LIST-END -->
+
+## Nguồn tham khảo gốc
+
+- [google/eng-practices](https://github.com/google/eng-practices): code review
+- [google/styleguide](https://github.com/google/styleguide): style guide nhiều ngôn ngữ
+- [ryanmcdermott/clean-code-javascript](https://github.com/ryanmcdermott/clean-code-javascript)
+- [airbnb/javascript](https://github.com/airbnb/javascript)
+- [goldbergyoni/nodebestpractices](https://github.com/goldbergyoni/nodebestpractices)
+- [alan2207/bulletproof-react](https://github.com/alan2207/bulletproof-react)
+- [Sairyss/domain-driven-hexagon](https://github.com/Sairyss/domain-driven-hexagon)
+- [Conventional Commits](https://www.conventionalcommits.org/)
+- [joelparkerhenderson/architecture-decision-record](https://github.com/joelparkerhenderson/architecture-decision-record)

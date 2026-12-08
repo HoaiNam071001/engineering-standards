@@ -45,6 +45,7 @@ Xem `package.json`, file cấu hình (`next.config.*`, `vite.config.*`, `nest-cl
 | Tối ưu hiệu năng | `core/performance.md` |
 | CI/CD, release, hotfix | `process/ci-cd.md`, `process/release.md` |
 | Kiểm tra trước khi báo "xong" | `process/definition-of-done.md` |
+| Thiết lập / cải thiện cấu hình AI (CLAUDE.md, hook, skill, subagent, MCP) | `ai/*`, `scripts/setup-ai.sh` |
 
 Chỉ đọc file cần cho việc đang làm, không nạp toàn bộ repo.
 Nếu stack chưa có trong `stacks/`, áp dụng `core/` + `architecture/`, tra repo chuyên biệt trong `references/external-repos.md`, và đề xuất thêm stack bằng skill `learn-from-repo` + `./scripts/new-stack.sh <tên>`.
@@ -67,7 +68,8 @@ Nếu stack chưa có trong `stacks/`, áp dụng `core/` + `architecture/`, tra
 - Dựng cấu trúc thư mục theo `project-structure.md` của stack.
 - Copy cấu hình từ `tooling.md`: ESLint, Prettier, tsconfig, Husky, lint-staged, commitlint, CI, `.editorconfig`.
 - Tạo `.env.example`, `README.md`, `docs/adr/0001-*.md`, `.github/pull_request_template.md` (mẫu trong `core/git.md`).
-- Tạo `CLAUDE.md` ngắn gọn từ `templates/CLAUDE.template.md`.
+- Chạy `scripts/setup-ai.sh <dự-án>` để tạo `.claude/` (hook, quyền, subagent, rule) + `AGENTS.md`/`CLAUDE.md`, rồi điền `AGENTS.md`.
+- Thêm script `verify` / `verify:quick` vào `package.json`; chỉ định mẫu chuẩn cho từng loại code (`ai/codebase-readiness.md`).
 - Tạo sẵn `src/constants/` và bộ component dùng chung cơ bản (`stacks/react/components.md` mục 5).
 
 ### Khi review code

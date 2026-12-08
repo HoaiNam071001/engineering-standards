@@ -18,7 +18,7 @@ Mục tiêu: **tạo PR đầu tiên được merge trong tuần đầu**.
 4. [ ] Stack của dự án trong [stacks/](../stacks/) (ví dụ javascript → typescript → react → nextjs)
 5. [ ] [architecture/](../architecture/): phần FE hoặc BE tuỳ vai trò, [api-design.md](../architecture/api-design.md)
 6. [ ] ADR của dự án (`docs/adr/`) để hiểu vì sao hệ thống như hiện tại
-7. [ ] [core/ai-assisted-coding.md](../core/ai-assisted-coding.md) nếu dùng công cụ AI
+7. [ ] [core/ai-assisted-coding.md](../core/ai-assisted-coding.md) + [ai/workflow.md](../ai/workflow.md) nếu dùng công cụ AI
 8. [ ] Các file còn lại trong `core/` đọc khi gặp việc liên quan (i18n, ngày giờ & tiền, a11y...)
 
 ## Tuần 1: Hiểu sản phẩm & code

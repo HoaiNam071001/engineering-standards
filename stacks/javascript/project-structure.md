@@ -54,7 +54,11 @@ my-package/
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
+    "verify": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test",
+    "verify:quick": "pnpm lint && pnpm typecheck",
     "prepare": "husky"
   }
 }
 ```
+
+`verify` là **một lệnh kiểm tra tất cả**: người, AI (hook Stop) và CI cùng dùng. Xem [ai/codebase-readiness.md](../../ai/codebase-readiness.md#3-tự-chạy-được-self-serve).

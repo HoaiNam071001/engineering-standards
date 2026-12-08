@@ -44,6 +44,8 @@
 
 > ⚠️ Microservices giải quyết bài toán **tổ chức nhiều team**, không phải bài toán code. Đừng bắt đầu bằng microservices.
 
+> ⚠️ Tương tự với **microfrontend** (Module Federation, single-spa): mặc định **không dùng**. Chỉ cân nhắc khi có nhiều team FE độc lập cần deploy riêng phần của mình trên cùng một ứng dụng. Với một team, feature-based + monorepo ([frontend.md](frontend.md), [monorepo.md](monorepo.md)) đã đủ tách biệt mà không phải trả giá về bundle trùng lặp, phiên bản thư viện lệch nhau và trải nghiệm không đồng nhất.
+
 ## Giao tiếp giữa các thành phần
 
 | Kiểu | Khi nào | Công cụ |
@@ -69,3 +71,5 @@
 - **Tracing**: OpenTelemetry.
 - **Error tracking**: Sentry (FE + BE).
 - **Health check**: `GET /health` (liveness) và `GET /health/ready` (readiness: DB, Redis OK).
+- **Synthetic monitoring** (giám sát từ bên ngoài): một dịch vụ bên ngoài (Checkly, Better Stack, UptimeRobot, Grafana Synthetic) cứ vài phút gọi `/health` **và** chạy 1–2 luồng chính (đăng nhập, xem trang sản phẩm) qua đúng domain người dùng dùng. Bắt được lỗi DNS, chứng chỉ hết hạn, CDN, những thứ metric bên trong không thấy.
+- **Runbook** cho mỗi service: xem [process/incidents.md](../process/incidents.md#5-runbook).

@@ -26,6 +26,9 @@ Muốn đưa quy tắc từ một repo vào bộ chuẩn, dùng skill [learn-fro
 | Frontend kiến trúc | [feature-sliced/documentation](https://github.com/feature-sliced/documentation) | Feature-Sliced Design: phân tầng và luật import |
 | Component library | [shadcn-ui/ui](https://github.com/shadcn-ui/ui) | Cách thiết kế component dùng chung, variant, a11y |
 | Next.js full-stack | [t3-oss/create-t3-app](https://github.com/t3-oss/create-t3-app) | Next.js + tRPC + Prisma + env validate |
+| Next.js enterprise | ⭐🤖 [Blazity/next-enterprise](https://github.com/Blazity/next-enterprise) | Lint có message hướng dẫn sửa, một action client cho Server Action, cache tag tập trung, `AGENTS.md` mẫu |
+| React (agency) | [infinum/JS-React-Example](https://github.com/infinum/JS-React-Example) | Cấu trúc và quy ước của một agency lâu năm |
+| Kiến trúc FE | [stevekinney/frontend-architecture-topics](https://github.com/stevekinney/frontend-architecture-topics) | Danh sách chủ đề kiến trúc FE: state, persistent state, browserslist, microfrontend |
 | Vue / Nuxt | [Vue Style Guide](https://vuejs.org/style-guide/), [nuxt/nuxt](https://github.com/nuxt/nuxt) | Quy tắc component Vue, cấu trúc Nuxt |
 
 ## 3. Backend Node.js
@@ -33,10 +36,21 @@ Muốn đưa quy tắc từ một repo vào bộ chuẩn, dùng skill [learn-fro
 | Loại dự án | Repo | Học được gì |
 |---|---|---|
 | Node.js chung | ⭐ [goldbergyoni/nodebestpractices](https://github.com/goldbergyoni/nodebestpractices) | 100+ best practice: cấu trúc, lỗi, bảo mật, production |
-| Test backend | [goldbergyoni/javascript-testing-best-practices](https://github.com/goldbergyoni/javascript-testing-best-practices) | Cách viết test JS/Node |
+| Test JS | [goldbergyoni/javascript-testing-best-practices](https://github.com/goldbergyoni/javascript-testing-best-practices) | Cách viết test JS/Node: tên test 3 phần, property-based, mutation |
+| Test backend | ⭐ [goldbergyoni/nodejs-testing-best-practices](https://github.com/goldbergyoni/nodejs-testing-best-practices) | 5 đầu ra của test BE, chặn mạng, DB thật, test message queue |
+| Backend tổng quát | [Sairyss/backend-best-practices](https://github.com/Sairyss/backend-best-practices) | Validate rẻ → đắt, backup, quyền DB tối thiểu, log ra stdout |
 | DDD / Hexagonal | ⭐ [Sairyss/domain-driven-hexagon](https://github.com/Sairyss/domain-driven-hexagon) | Kiến trúc nghiệp vụ phức tạp |
 | NestJS | [brocoders/nestjs-boilerplate](https://github.com/brocoders/nestjs-boilerplate) | Boilerplate NestJS đầy đủ (auth, i18n, file) |
 | API design | [microsoft/api-guidelines](https://github.com/microsoft/api-guidelines) | Quy ước REST API |
+
+## 3b. Backend Go
+
+| Loại dự án | Repo | Học được gì |
+|---|---|---|
+| Style guide | ⭐ [Google Go Style Guide](https://google.github.io/styleguide/go/) | Đặt tên, lỗi, test (nguồn chính khi bộ chuẩn chưa nói tới) |
+| Style guide | ⭐ [uber-go/guide](https://github.com/uber-go/guide) | Lỗi, goroutine, channel, enum, functional options. ⚠️ Một số mục đã cũ (`go.uber.org/atomic`) |
+| DDD / CQRS | ⭐ [ThreeDotsLabs/wild-workouts-go-ddd-example](https://github.com/ThreeDotsLabs/wild-workouts-go-ddd-example) | Command/query mỗi file, decorator, contract test cho repository |
+| Clean architecture | [evrone/go-clean-template](https://github.com/evrone/go-clean-template) | Bố cục `internal/`, interface ở `contracts.go`, Makefile, `AGENTS.md` mẫu. ⚠️ Bộ linter quá chặt, nên bắt đầu nhỏ hơn |
 
 ## 4. Mobile
 

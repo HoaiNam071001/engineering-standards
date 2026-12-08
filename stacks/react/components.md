@@ -135,6 +135,15 @@ Quy tắc đi kèm:
 - Một dạng UI lặp ở **2 nơi** → thêm vào `src/components/`, export và **thêm một dòng vào bảng**.
 - Cấm viết tay thứ đã có component (ví dụ cấm thẻ `<table>` thô khi đã có `Table`). Ghi rõ điều cấm này trong bảng.
 
+### Storybook (tuỳ chọn)
+
+Chỉ khi dự án có design system hoặc nhiều component dùng chung (khoảng ≥ 20):
+
+- Story đặt **cạnh** component: `button.tsx`, `button.stories.tsx`, `button.test.tsx`.
+- Mỗi component dùng chung có story cho các trạng thái chính: mặc định, disabled, loading, lỗi, nội dung dài.
+- Chạy story như smoke test trong CI (Storybook test-runner hoặc addon Vitest của Storybook): story nào render lỗi thì CI đỏ.
+- Có thể dùng thêm Storybook MCP để AI tra component có sẵn ([ai/mcp.md](../../ai/mcp.md)).
+
 ## 6. Checklist
 
 - [ ] Component ≤ 150 dòng (tối đa 250)

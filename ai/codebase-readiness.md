@@ -38,6 +38,8 @@ Quy tắc viết bằng chữ dễ bị hiểu sai; một file mẫu đúng chu�
 | **Chạy local không cần dịch vụ thật** | `docker compose up` cho DB/Redis; dịch vụ bên ngoài mock bằng MSW / fake adapter |
 | **Dữ liệu mẫu** | `pnpm db:seed` idempotent; factory cho test ([testing.md](../core/testing.md#dữ-liệu-test-dùng-factory)) |
 | **Không cần secret thật để chạy dev** | `.env.example` có giá trị dev chạy được ngay |
+| **Lỗi lint tự giải thích** | Rule chặn pattern luôn có `message` nói dùng gì thay thế và xem tài liệu nào ([tooling](../stacks/javascript/tooling.md#thông-báo-lint-phải-nói-cách-sửa)). AI đọc output lint là tự sửa đúng, không đoán |
+| **Không lách được rule** | `reportUnusedDisableDirectives` + bắt buộc lý do cho `eslint-disable`; quy định trong `CLAUDE.md`: sửa code, không tắt rule |
 | **Lỗi rõ ràng** | Config validate lúc khởi động, báo đúng biến thiếu; lỗi có `code` + message nói cách sửa |
 | **Test tất định** | Không phụ thuộc giờ thật, mạng, thứ tự chạy; không flaky |
 
@@ -85,6 +87,7 @@ Mỗi mục đạt = 1 điểm. **≥ 12/15**: sẵn sàng. **8–11**: dùng đ
 - [ ] File generated tách riêng, được bảo vệ
 - [ ] `CLAUDE.md` / `AGENTS.md` ≤ 200 dòng, cập nhật
 - [ ] Hook format/lint + bảo vệ file nhạy cảm
+- [ ] Rule lint có `message` hướng dẫn cách sửa; `eslint-disable` bắt buộc có lý do
 - [ ] `permissions.deny` cho secret và lệnh phá huỷ
 - [ ] Skill cho các việc lặp lại chính
 - [ ] CI chạy cùng các kiểm tra như `pnpm verify`

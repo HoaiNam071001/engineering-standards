@@ -16,7 +16,7 @@ Bộ chuẩn nằm trong repo `engineering-standards`. Skill này hướng dẫn
 
 ## Bước 1: Xác định stack của dự án
 
-Xem `package.json`, file cấu hình (`next.config.*`, `vite.config.*`, `nest-cli.json`) để biết dự án thuộc loại nào, rồi đọc các file chuẩn tương ứng **theo thứ tự**:
+Xem `package.json`, `go.mod`, file cấu hình (`next.config.*`, `vite.config.*`, `nest-cli.json`) để biết dự án thuộc loại nào, rồi đọc các file chuẩn tương ứng **theo thứ tự**:
 
 | Dự án | Đọc |
 |---|---|
@@ -25,6 +25,7 @@ Xem `package.json`, file cấu hình (`next.config.*`, `vite.config.*`, `nest-cl
 | React (Vite) | + `stacks/react/*`, `architecture/frontend.md` |
 | Next.js | + `stacks/react/coding-style.md`, `stacks/react/components.md`, `stacks/nextjs/*`, `architecture/frontend.md` |
 | Node.js / NestJS / Express | + `stacks/nodejs/*`, `architecture/backend.md`, `architecture/api-design.md` |
+| Go | `stacks/go/*`, `architecture/backend.md`, `architecture/api-design.md` (không cần các file JS/TS) |
 | Monorepo FE + BE | + `architecture/monorepo.md` |
 
 Đọc thêm **theo việc đang làm**:
@@ -38,9 +39,13 @@ Xem `package.json`, file cấu hình (`next.config.*`, `vite.config.*`, `nest-cl
 | Ngày giờ, tiền | `core/datetime-money.md` |
 | Schema DB, migration, query | `architecture/database.md` |
 | Cache | `architecture/caching.md` |
-| Thêm thư viện | `core/dependencies.md` |
+| Thêm thư viện, sửa bug thư viện | `core/dependencies.md` |
 | Feature flag | `core/feature-flags.md` |
-| Test | `core/testing.md` |
+| Test | `core/testing.md` (BE: mục "5 đầu ra", queue; Node: `stacks/nodejs/tooling.md#test`; E2E: `stacks/react/tooling.md#e2e-playwright`) |
+| Server Action, cache tag, ảnh (Next.js) | `stacks/nextjs/coding-style.md` |
+| Lỗi lint, cấu hình ESLint | `stacks/javascript/tooling.md` (sửa code theo `message` của rule, không tắt rule) |
+| Backup, quyền DB | `architecture/database.md` |
+| Shutdown, health check, runbook | `stacks/nodejs/coding-style.md#10-graceful-shutdown`, `process/incidents.md#5-runbook` |
 | Comment, tài liệu, deprecate | `core/documentation.md` |
 | Tối ưu hiệu năng | `core/performance.md` |
 | CI/CD, release, hotfix | `process/ci-cd.md`, `process/release.md` |

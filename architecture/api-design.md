@@ -8,6 +8,8 @@ Hợp đồng giữa FE và BE. Mọi API mới phải theo chuẩn này.
 - Phân cấp tối đa 2 mức: `/orders/{orderId}/items`.
 - Hành động không phải CRUD → sub-resource động từ: `POST /orders/{id}/cancel`.
 - Version trong URL: `/api/v1/...`. Chỉ tăng major version khi có breaking change.
+  - API có **client bên ngoài** (app mobile, đối tác, API public): breaking change phải ra version mới và giữ version cũ trong thời gian thông báo trước.
+  - API **chỉ phục vụ FE của chính mình và luôn deploy cùng lúc** (cùng monorepo, cùng pipeline): không cần `/v2`; đổi cả hai trong cùng PR. Vẫn tránh breaking change đột ngột nếu người dùng có thể đang mở tab cũ (thêm field mới trước, bỏ field cũ sau).
 
 | Thao tác | Method | URL | Status thành công |
 |---|---|---|---|

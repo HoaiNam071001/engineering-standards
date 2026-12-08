@@ -29,6 +29,25 @@ pnpm lint && pnpm typecheck   # kiểm tra trước khi báo xong
 pnpm db:migrate               # tạo migration sau khi sửa schema
 ```
 
+### Dùng lệnh này, không dùng lệnh kia
+
+<!-- Ghi những lệnh "trông đúng" nhưng thiếu cấu hình của dự án. -->
+| ✅ Dùng | ❌ Không dùng | Vì sao |
+|---|---|---|
+| `pnpm test` | `npx vitest` | Script có sẵn setup DB test và biến môi trường |
+| `pnpm lint` | `eslint src/` | Script có `--max-warnings 0` và lint cả file config |
+| `pnpm db:migrate` | `prisma db push` | `db push` không tạo file migration |
+
+### Bẫy
+
+<!-- Lệnh báo lỗi giả, lệnh cần cài thêm, việc cần làm trước. Mỗi dòng: triệu chứng → cách xử lý. -->
+- <Ví dụ: `pnpm typecheck` báo thiếu type Prisma → chạy `pnpm db:generate` trước.>
+- <Ví dụ: test tích hợp cần Docker đang chạy; báo `ECONNREFUSED 5432` nghĩa là chưa `docker compose up -d`.>
+
+### Thế nào là xong
+
+Chưa được báo "xong" nếu `pnpm lint`, `pnpm typecheck`, `pnpm test` (phần liên quan) và `pnpm build` chưa xanh. Không đủ điều kiện chạy (thiếu Docker, thiếu secret) thì nói rõ lệnh nào chưa chạy.
+
 ## Cấu trúc & luồng chính
 
 ```
@@ -63,6 +82,7 @@ Tìm trong bảng trước khi tự viết markup. UI lặp ở nơi thứ 2 →
 - Validate input bằng Zod; lỗi dùng `AppError` có `code`
 - Render tất định nếu có SSR/SSG: không `Date.now()`, `Math.random()`, `window` trong render
 - Commit theo Conventional Commits
+- Lint báo lỗi → **sửa code**, không tắt rule, không thêm `eslint-disable`/`@ts-ignore` (ngoại lệ phải hỏi trước và ghi lý do)
 
 ## Làm việc tiết kiệm token
 

@@ -40,7 +40,8 @@ engineering-standards/
 │   ├── typescript/
 │   ├── react/             # + components, async-data, forms, styling
 │   ├── nextjs/
-│   └── nodejs/
+│   ├── nodejs/
+│   └── go/
 ├── process/               # Quy trình: DoD, CI/CD, release, CODEOWNERS, tech debt, onboarding, incident
 ├── ai/                    # Tiêu chuẩn làm việc với AI: codebase sẵn sàng cho AI, CLAUDE.md/AGENTS.md,
 │                          #   skill & subagent, hook & quyền, MCP, quy trình giao việc
@@ -89,6 +90,7 @@ Lệnh trên tạo `stacks/vue/` từ `stacks/_template/` và thêm stack vào b
 | [react](stacks/react/) | React SPA (Vite) | alan2207/bulletproof-react |
 | [nextjs](stacks/nextjs/) | Next.js App Router | Next.js docs, bulletproof-react |
 | [nodejs](stacks/nodejs/) | Backend Node.js (Express / NestJS) | goldbergyoni/nodebestpractices, domain-driven-hexagon |
+| [go](stacks/go/) | Backend service, CLI, worker viết bằng Go | Google Go Style Guide, uber-go/guide, wild-workouts, go-clean-template |
 
 <!-- STACK-LIST-END -->
 

@@ -32,6 +32,11 @@ Nợ ở phần code **hay thay đổi** đáng trả trước nợ ở phần c
 - **Boy Scout Rule**: sửa nợ nhỏ ngay khi đang làm việc ở đó ([core/principles.md](../core/principles.md#9-boy-scout-rule)).
 - Nợ lớn (đổi kiến trúc, nâng cấp framework) → lên kế hoạch như một tính năng, có ADR, chia nhiều PR nhỏ.
 - Refactor để PR riêng, không trộn với tính năng.
+- **Chuyển hàng loạt sang pattern mới bằng codemod** khi một thay đổi lặp lại ở hàng chục file trở lên (đổi tên API, đổi cách import, nâng cấp framework):
+  - Công cụ: [jscodeshift](https://github.com/facebook/jscodeshift), [ts-morph](https://ts-morph.com/), [ast-grep](https://ast-grep.github.io/); framework thường có codemod sẵn (`npx @next/codemod`, `npx react-codemod`).
+  - Codemod chạy trên AST nên an toàn hơn tìm-thay thế bằng regex, và chạy lại được khi có code mới viết theo kiểu cũ.
+  - Một PR chỉ chứa kết quả codemod (+ sửa tay phần codemod không xử lý được, tách commit riêng), để review dễ.
+  - Sau khi chuyển xong, thêm **rule lint** chặn pattern cũ để nó không quay lại.
 
 ## 4. Theo dõi
 

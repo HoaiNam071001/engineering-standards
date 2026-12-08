@@ -71,3 +71,35 @@ Mỗi postmortem trả lời: **cần thay đổi gì để lỗi này không l�
 - Cập nhật **bộ chuẩn này** (mở PR vào `engineering-standards`) nếu lỗi đến từ một thực hành chưa được quy định.
 
 Hành động khắc phục được theo dõi như ticket bình thường, ưu tiên cao.
+
+## 5. Runbook
+
+Mỗi service production có **runbook**: tài liệu ngắn để người trực (kể cả người không viết service đó) xử lý được sự cố thường gặp lúc 3 giờ sáng. Đặt ở `docs/runbook.md` trong repo service, link từ mỗi alert.
+
+```markdown
+# Runbook: orders-api
+
+## Thông tin nhanh
+- Dashboard: <link>   - Log: <link>   - Owner: @team-orders
+- Phụ thuộc: PostgreSQL (orders-db), Redis, payment-gateway
+- RPO/RTO: 5 phút / 1 giờ (xem architecture/database.md#11-backup--khôi-phục)
+
+## Alert: tỉ lệ lỗi 5xx > 2%
+1. Triệu chứng: ...
+2. Kiểm tra: deploy gần nhất? (`<lệnh/link>`), log lỗi nhiều nhất (`<query>`), DB có chậm không (`<dashboard>`)
+3. Xử lý: nếu do deploy → rollback (`<lệnh>`); nếu DB quá tải → ...
+4. Leo thang: sau 15 phút chưa rõ → gọi <người/kênh>
+
+## Alert: hàng đợi tồn > 10.000 message
+...
+
+## Thao tác thường dùng
+- Khởi động lại: `<lệnh>`
+- Khôi phục DB về thời điểm: `<các bước>`
+```
+
+Quy tắc:
+- **Mỗi alert phải trỏ tới một mục trong runbook.** Alert không có hướng xử lý là alert gây nhiễu.
+- Lệnh trong runbook **chạy được nguyên văn** (copy-paste), không phải mô tả chung chung.
+- Sau mỗi sự cố: cập nhật runbook là một hành động khắc phục mặc định trong postmortem.
+- Diễn tập (game day) định kỳ: một người làm theo runbook trên staging để tìm bước sai hoặc thiếu.

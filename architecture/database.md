@@ -97,3 +97,28 @@ Quy tắc:
 
 - `prisma/seed.ts` (hoặc tương đương) tạo dữ liệu tối thiểu cho dev: tài khoản admin, danh mục mẫu.
 - Seed **idempotent** (chạy nhiều lần không trùng). Không dùng dữ liệu production thật làm seed.
+
+## 10. Quyền truy cập: tối thiểu
+
+- **Mỗi ứng dụng một user DB riêng**, chỉ có quyền trên schema của nó. Không dùng superuser (`postgres`) hay owner của DB để chạy app.
+- Tách user theo việc:
+
+| User | Quyền | Dùng cho |
+|---|---|---|
+| `app_migrator` | DDL (tạo/sửa bảng) | Chỉ bước migration trong pipeline |
+| `app_rw` | `SELECT, INSERT, UPDATE, DELETE` | Ứng dụng lúc chạy |
+| `app_ro` | `SELECT` (có thể chỉ trên view) | Báo cáo, BI, **MCP cho AI** (xem [ai/mcp.md](../ai/mcp.md)) |
+
+- Mật khẩu DB nằm trong secret manager, xoay vòng định kỳ; ưu tiên xác thực qua IAM nếu nền tảng hỗ trợ.
+- DB không mở ra internet; chỉ app trong cùng mạng riêng truy cập được. Người cần truy cập production đi qua bastion/VPN và có ghi log.
+
+## 11. Backup & khôi phục
+
+Backup chưa từng được khôi phục thử thì coi như **không có backup**.
+
+- **Tự động** hằng ngày + bật **PITR** (point-in-time recovery: khôi phục về một thời điểm bất kỳ, nhờ lưu WAL). DB managed (RDS, Cloud SQL, Neon, Supabase) đều có, chỉ cần bật và đặt thời hạn.
+- **Mã hoá** và lưu ở **nơi khác** với DB chính (khác region hoặc khác tài khoản cloud), để sự cố tài khoản hay region không mất cả hai.
+- **Thời hạn giữ** rõ ràng (ví dụ 7–35 ngày cho PITR, bản tháng giữ lâu hơn nếu nghiệp vụ yêu cầu).
+- **Diễn tập khôi phục định kỳ** (ví dụ mỗi quý): khôi phục ra một DB tạm, chạy kiểm tra cơ bản, ghi lại **thời gian khôi phục thực tế** và so với mục tiêu.
+- Ghi mục tiêu vào runbook: **RPO** (chấp nhận mất tối đa bao nhiêu phút dữ liệu) và **RTO** (cần chạy lại sau bao lâu).
+- Trước migration rủi ro cao: tạo snapshot thủ công.

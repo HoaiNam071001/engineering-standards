@@ -20,6 +20,7 @@ my-api/
 │   │   │   │   ├── create-order.dto.ts
 │   │   │   │   ├── list-orders.query.ts
 │   │   │   │   └── order.response.dto.ts
+│   │   │   ├── orders.constants.ts     # giới hạn, trạng thái, mã lỗi của module
 │   │   │   ├── orders.errors.ts
 │   │   │   ├── orders.events.ts
 │   │   │   ├── orders.service.test.ts
@@ -42,6 +43,7 @@ my-api/
 │   │   ├── queue/
 │   │   └── mail/
 │   │
+│   ├── constants/                  # hằng số toàn app (pagination, time, headers...)
 │   ├── config/
 │   │   └── env.ts
 │   ├── health/

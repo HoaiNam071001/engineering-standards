@@ -97,12 +97,34 @@ export function formatPrice() {}
 - Thứ tự import: thư viện ngoài → alias nội bộ (`@/...`) → tương đối (`./`). Để ESLint tự sắp xếp.
 - Không import vòng tròn (circular).
 
+### Barrel file (`index.ts` re-export)
+
+Barrel tiện cho import ngắn, nhưng dùng tràn lan sẽ làm chậm build/test (phải nạp cả cây module), gây import vòng tròn và tăng bundle khi tree-shaking không hoạt động.
+
+| ✅ Dùng barrel | ❌ Không dùng barrel |
+|---|---|
+| Public API của **một feature/module** (`features/orders/index.ts`) | Ở **mọi folder** (`components/index.ts`, `utils/index.ts`, `hooks/index.ts`) |
+| Public API của **package** trong monorepo | Barrel lồng barrel (`index.ts` re-export `index.ts` khác) |
+| | Bên trong chính feature đó (file trong `orders/` import nhau bằng đường dẫn trực tiếp) |
+
+```ts
+// features/orders/index.ts: chỉ export những gì bên ngoài cần, liệt kê tường minh
+export { OrderList } from './components/order-list';
+export { useOrders } from './api/get-orders';
+export type { Order } from './types';
+
+// ❌ export * from './components';   // lộ hết nội bộ, khó tree-shake
+```
+
+Shared component import trực tiếp theo file: `import { Button } from '@/components/ui/button'`.
+
 ## 7. Chuỗi, số, ngày
 
 - Template literal thay vì nối chuỗi: `` `Hello ${name}` ``.
 - Format tiền/số theo locale: `new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(n)`.
 - **Không tính tiền bằng số thực** (`0.1 + 0.2 !== 0.3`): dùng số nguyên đơn vị nhỏ nhất hoặc thư viện decimal.
 - Ngày giờ: dùng `date-fns` hoặc `dayjs`; truyền/lưu ở dạng ISO UTC.
+- Chi tiết về ngày giờ và tiền: [core/datetime-money.md](../../core/datetime-money.md).
 
 ## 8. Điều kiện
 

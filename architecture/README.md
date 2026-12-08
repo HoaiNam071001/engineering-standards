@@ -8,6 +8,8 @@ Kiến trúc dùng chung cho các dự án web JS/TS. Chọn mức phù hợp v�
 | [frontend.md](frontend.md) | Kiến trúc Frontend: feature-based, quản lý state, gọi API |
 | [backend.md](backend.md) | Kiến trúc Backend: Layered → Clean/Hexagonal, modular monolith |
 | [api-design.md](api-design.md) | Chuẩn thiết kế REST API: URL, status code, lỗi, phân trang, versioning |
+| [database.md](database.md) | Đặt tên, kiểu dữ liệu, ràng buộc, index, migration an toàn, soft delete |
+| [caching.md](caching.md) | Các tầng cache, chiến lược, cache key, invalidation |
 | [monorepo.md](monorepo.md) | Tổ chức monorepo, chia sẻ code (types, schema, UI) giữa FE và BE |
 | [adr/](adr/) | Architecture Decision Records: ghi lại quyết định kiến trúc |
 

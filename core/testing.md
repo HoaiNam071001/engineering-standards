@@ -38,3 +38,41 @@
 ## Vị trí file test
 
 Đặt cạnh file được test: `price.ts` ↔ `price.test.ts`. Test E2E để riêng trong `e2e/` hoặc `tests/e2e/`.
+
+## Dữ liệu test: dùng factory
+
+Không copy-paste object lớn trong từng test. Dùng **factory** có giá trị mặc định hợp lệ, test chỉ ghi đè field quan trọng:
+
+```ts
+// src/testing/factories/order.factory.ts
+let sequence = 0;
+
+export function buildOrder(overrides: Partial<Order> = {}): Order {
+  sequence += 1;
+  return {
+    id: `ord_${sequence}`,
+    code: `DH${String(sequence).padStart(6, '0')}`,
+    status: 'AWAITING_PAYMENT',
+    total: { amount: 150_000, currency: 'VND' },
+    createdAt: '2026-01-01T00:00:00Z',
+    ...overrides,
+  };
+}
+
+// trong test: chỉ nêu điều quan trọng với test đó
+const paidOrder = buildOrder({ status: 'PAID' });
+```
+
+- Factory đặt ở `src/testing/factories/` (FE) hoặc `test/factories/` (BE); tái sử dụng cho MSW handler và seed dev.
+- Test tích hợp với DB: factory có hàm `createOrder()` ghi thẳng vào DB test.
+- Có thể dùng `@faker-js/faker` cho dữ liệu đa dạng, nhưng **cố định seed** (`faker.seed(1)`) để test ổn định.
+- Thời gian trong test: cố định bằng fake timer (`vi.setSystemTime`), không phụ thuộc giờ chạy.
+
+## Snapshot test
+
+| ✅ Dùng | ❌ Không dùng |
+|---|---|
+| Output nhỏ, ổn định: chuỗi format, cấu trúc JSON serialize, lỗi validate | Snapshot cả component lớn / cả trang |
+| Inline snapshot (`toMatchInlineSnapshot`) để đọc ngay trong test | Snapshot thay cho assertion có chủ đích |
+
+Quy tắc: snapshot thay đổi phải được **đọc và hiểu** trong review; không `-u` cập nhật hàng loạt cho xong.

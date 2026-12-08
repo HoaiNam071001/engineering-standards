@@ -16,6 +16,19 @@
 if (await paymentsRepo.exists(transactionId)) return;
 ```
 
+### Comment cho dòng code "chịu lực" (load-bearing)
+
+Có những dòng trông như chi tiết nhỏ, có thể "dọn dẹp" đi, nhưng bỏ đi là hỏng. Đánh dấu rõ để người sau (và AI) không xoá nhầm:
+
+```ts
+// `timeZone: 'UTC'` là bắt buộc, không phải để trang trí: chuỗi yyyy-mm-dd được parse
+// thành nửa đêm UTC. Format theo múi giờ máy sẽ ra ngày hôm trước ở phía tây UTC,
+// và trang prerender lúc build sẽ lệch với lúc hydrate ở trình duyệt người xem.
+const formatter = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' });
+```
+
+Dấu hiệu cần comment kiểu này: thứ tự gọi hàm quan trọng, option nhìn như mặc định nhưng không phải, workaround bug thư viện, giá trị phải khớp với hệ thống khác.
+
 ## 2. JSDoc / TSDoc
 
 **Bắt buộc** cho:
@@ -56,7 +69,7 @@ Không lặp type trong JSDoc (`@param {number}`); TypeScript đã có.
 | Tài liệu | Vị trí | Nội dung tối thiểu |
 |---|---|---|
 | `README.md` | Root | Mô tả, yêu cầu (Node version), chạy local, biến môi trường, test, deploy, link tài liệu khác |
-| `CLAUDE.md` | Root | Hướng dẫn ngắn cho AI ([templates/CLAUDE.md](../templates/CLAUDE.md)) |
+| `CLAUDE.md` | Root | Hướng dẫn ngắn cho AI ([templates/CLAUDE.template.md](../templates/CLAUDE.template.md)) |
 | `docs/adr/` | | Quyết định kiến trúc ([architecture/adr](../architecture/adr/)) |
 | `README.md` của module | `modules/payments/README.md` | Chỉ cho module **phức tạp**: luồng chính, trạng thái, tích hợp bên ngoài |
 | API docs | `/docs` (OpenAPI) | Sinh tự động từ code |

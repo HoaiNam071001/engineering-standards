@@ -119,6 +119,22 @@ Dự án mới nên có sẵn các component này trước khi làm feature, đ�
 | Dữ liệu | `DataTable` (sort, phân trang), `Pagination`, `SearchInput` |
 | Bố cục | `PageHeader`, `MainLayout`, `Container`, `Stack` |
 
+### Bảng "dùng component nào cho việc gì"
+
+Có component dùng chung mà không ai biết khi nào dùng thì mọi người (và AI) vẫn tự viết lại. Bộ component dùng chung phải đi kèm một bảng hướng dẫn, đặt trong `CLAUDE.md` của dự án hoặc README của `src/components/`:
+
+| Component | Dùng khi | Không dùng khi |
+|---|---|---|
+| `DataTable` | Danh sách bản ghi cần sort, phân trang | Bảng tra cứu tĩnh vài dòng → `Table` |
+| `ConfirmDialog` | Xác nhận hành động (xoá, huỷ) | Form nhiều field → `Dialog` + form |
+| `EmptyState` | Danh sách rỗng, kèm hành động tiếp theo | Lỗi tải dữ liệu → `ErrorState` |
+| `Compare` | So sánh 2+ lựa chọn cạnh nhau (trước/sau, đúng/sai) | Dữ liệu dạng bảng nhiều cột → `Table` |
+
+Quy tắc đi kèm:
+- **Tìm trong bảng trước khi tự viết markup.** Nội dung không khớp component nào thì đó là dấu hiệu cần component mới, không phải viết tay một lần.
+- Một dạng UI lặp ở **2 nơi** → thêm vào `src/components/`, export và **thêm một dòng vào bảng**.
+- Cấm viết tay thứ đã có component (ví dụ cấm thẻ `<table>` thô khi đã có `Table`). Ghi rõ điều cấm này trong bảng.
+
 ## 6. Checklist
 
 - [ ] Component ≤ 150 dòng (tối đa 250)

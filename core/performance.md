@@ -45,6 +45,8 @@ Ví dụ `size-limit` trong CI:
 ## 3. Frontend: checklist
 
 - [ ] Code-splitting theo route; thư viện nặng (editor, chart, map) lazy load
+- [ ] Tách **metadata nhẹ** (nạp ngay, dùng cho danh sách/menu) khỏi **nội dung nặng** (lazy, chỉ tải khi mở). Ví dụ `meta.ts` và `index.tsx` trong [auto-discovery](../architecture/frontend.md#auto-discovery-thêm-module--thêm-folder)
+- [ ] Trang tĩnh (trang chủ, landing) có thể **prerender (SSG)** lúc build, deploy lên static host, không cần server
 - [ ] Ảnh đúng kích thước, `width`/`height` cố định (chống CLS), lazy load ảnh dưới màn hình đầu
 - [ ] Font: `font-display: swap`, preload font chính, tự host (`next/font`)
 - [ ] Không import cả thư viện khi chỉ dùng 1 hàm (`lodash` → `lodash-es` hoặc hàm riêng)

@@ -48,7 +48,7 @@ Token là chi phí **và** là giới hạn ngữ cảnh: càng nhiều thông t
 
 1. **Tự làm bước 1–3 của Phần A trước**: tái hiện, lấy lỗi chính xác, khoanh vùng sơ bộ. Đừng giao cả việc "tìm xem lỗi ở đâu" cho AI khi bạn chỉ cần 2 phút để biết.
 2. **Một bug một phiên (session).** Xong bug thì mở phiên mới (`/clear` trong Claude Code), không kéo dài một cuộc hội thoại qua nhiều việc.
-3. Dự án có file `CLAUDE.md` (hoặc `AGENTS.md`) mô tả ngắn cấu trúc, lệnh chạy, quy ước; AI không phải khám phá lại mỗi lần. Mẫu: [templates/CLAUDE.md](../templates/CLAUDE.md).
+3. Dự án có file `CLAUDE.md` (hoặc `AGENTS.md`) mô tả ngắn cấu trúc, lệnh chạy, quy ước; AI không phải khám phá lại mỗi lần. Mẫu: [templates/CLAUDE.template.md](../templates/CLAUDE.template.md).
 
 ### B2. Mẫu yêu cầu debug (copy và điền)
 

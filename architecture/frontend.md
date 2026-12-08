@@ -50,6 +50,56 @@ app  ──►  features  ──►  components / hooks / lib / utils / types
 }],
 ```
 
+## Auto-discovery: thêm module = thêm folder
+
+Với những app có **nhiều mục cùng dạng**, như trang tài liệu, widget dashboard, module admin, trang landing theo chiến dịch hay plugin, hãy để hệ thống **tự tìm module từ cấu trúc thư mục** thay vì bắt người viết đăng ký tay ở route, mảng cấu hình, menu...
+
+> Quy tắc: **Thêm một mục mới = thêm một folder. Không sửa file nào khác.** Nếu phải sửa `App.tsx` hay một danh sách tập trung để mục mới hiện ra, thiết kế đang sai.
+
+```
+src/modules/
+├── _template/            # khuôn để copy, bị loại khỏi registry
+│   ├── meta.ts
+│   └── index.tsx
+├── orders-report/
+│   ├── meta.ts           # bắt buộc: metadata nhẹ (title, category, icon...), nạp NGAY
+│   ├── index.tsx         # bắt buộc: nội dung nặng, nạp LAZY
+│   └── chart.tsx         # tuỳ chọn: component riêng của module
+└── revenue-report/
+```
+
+```ts
+// src/registry/modules.ts
+import { lazy, type ComponentType } from 'react';
+import { moduleMetaSchema, type ModuleEntry } from '@/types/module';
+
+const metaModules = import.meta.glob<{ default: unknown }>('../modules/*/meta.ts', { eager: true });
+const pageLoaders = import.meta.glob<{ default: ComponentType }>('../modules/*/index.tsx');
+
+export const modules: ModuleEntry[] = Object.entries(metaModules)
+  .filter(([path]) => !path.includes('/_template/'))
+  .map(([path, mod]) => {
+    const slug = path.split('/').at(-2)!;                 // tên folder = slug = route
+    const loader = pageLoaders[path.replace('/meta.ts', '/index.tsx')];
+    if (!loader) throw new Error(`Module "${slug}" thiếu index.tsx`); // fail fast lúc build
+    return { slug, meta: moduleMetaSchema.parse(mod.default), Component: lazy(loader) };
+  });
+```
+
+Lợi ích:
+- **Không có danh sách tay** để quên cập nhật hay bị conflict khi merge.
+- **Lazy load tự động**: mỗi folder là một chunk JS riêng, trang danh sách chỉ tải `meta.ts`.
+- **Hợp đồng rõ ràng**: thiếu file hoặc `meta` sai schema thì build lỗi ngay.
+- AI/người mới thêm module chỉ cần copy `_template/`. Có thể kèm skill `/new-<module>` để dựng khung.
+
+Điều kiện:
+- `meta.ts` **nhẹ**, không import thư viện nặng (vì được nạp ngay cho mọi module).
+- Tên folder `kebab-case`, vì nó là slug và route.
+- Validate `meta` bằng schema (Zod) hoặc `satisfies ModuleMeta`.
+- Ghi quy tắc "thêm folder, không sửa chỗ khác" vào `CLAUDE.md` của dự án.
+
+> Next.js App Router đã làm sẵn điều này cho route (`app/<route>/page.tsx`). Pattern trên dùng cho Vite SPA, hoặc cho danh sách module *bên trong* một trang.
+
 ## Phân loại state: chọn đúng công cụ
 
 | Loại state | Ví dụ | Công cụ |

@@ -66,3 +66,9 @@ Muốn đưa quy tắc từ một repo vào bộ chuẩn, dùng skill [learn-fro
 | [rohitg00/awesome-claude-code-toolkit](https://github.com/rohitg00/awesome-claude-code-toolkit) | Tổng hợp agent, skill, hook, rule |
 
 > ⚠️ Skill bên ngoài có thể chạy lệnh và đọc file. **Đọc SKILL.md và script đi kèm trước khi cài**, ưu tiên repo chính thức hoặc được dùng rộng rãi.
+
+## 7. Repo nội bộ
+
+| Repo | Học được gì |
+|---|---|
+| [HoaiNam071001/knowledge-lab](https://github.com/HoaiNam071001/knowledge-lab) | Auto-discovery module bằng `import.meta.glob` (thêm module = thêm folder), lazy load theo folder, prerender trang chủ (SSG) và render tất định, `CLAUDE.md` có "quy tắc quan trọng nhất" + "non-goals", bộ skill theo vòng đời (`/new-widget` → `/update-widget` → `/complete-widget`) |

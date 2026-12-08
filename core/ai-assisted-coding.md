@@ -30,12 +30,14 @@ Tiết kiệm token khi debug: xem [debugging.md](debugging.md#phần-b-debug-c�
 
 ## 4. Cách làm việc hiệu quả
 
-1. **Cho AI ngữ cảnh đúng**: `CLAUDE.md` của dự án ([templates/CLAUDE.md](../templates/CLAUDE.md)) + skill [engineering-standards](../skills/engineering-standards/SKILL.md).
+1. **Cho AI ngữ cảnh đúng**: `CLAUDE.md` của dự án ([templates/CLAUDE.template.md](../templates/CLAUDE.template.md)) + skill [engineering-standards](../skills/engineering-standards/SKILL.md).
 2. **Chia nhỏ yêu cầu**: một việc, một phạm vi rõ ràng ("thêm filter theo trạng thái vào `OrderTable`"), không phải "làm trang đơn hàng".
 3. **Lên kế hoạch trước với việc lớn**: yêu cầu AI đề xuất các bước và file sẽ sửa, duyệt xong mới cho viết.
 4. **Yêu cầu test trước hoặc cùng lúc** với code.
 5. **Tự review diff** như review PR của người khác ([code-review.md](code-review.md)) trước khi commit.
 6. Kết quả sai 2 lần → dừng, bổ sung thông tin hoặc tự làm; đừng lặp lại cùng một yêu cầu.
+7. **AI dựng cấu trúc, người cung cấp nội dung nghiệp vụ.** Không để AI tự bịa quy tắc nghiệp vụ, số liệu, nội dung tài liệu hay dữ liệu mẫu trông như thật. Yêu cầu mơ hồ thì AI phải hỏi lại, không đoán. Ghi quy tắc này vào `CLAUDE.md` và skill của dự án.
+8. **Việc lặp lại → viết skill cho dự án** (ví dụ `/new-module`, `/complete-module`) để AI làm đúng quy trình mỗi lần ([skills/README.md](../skills/README.md#cách-viết-skill-cho-dự-án)).
 
 ## 5. Khi nào không nên dùng AI để sinh code
 

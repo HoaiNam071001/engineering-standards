@@ -129,3 +129,28 @@ it('calls onCancel when cancel button is clicked', async () => {
   expect(onCancel).toHaveBeenCalledWith(pendingOrder.id);
 });
 ```
+
+## 11. SSR / SSG: render tất định (tránh lỗi hydration)
+
+Khi HTML được render sẵn ở server hoặc lúc build (Next.js, Vite + prerender), React ở trình duyệt phải render ra **đúng y hệt** HTML đó. Nếu khác, sẽ bị lỗi hydration, nháy giao diện, hoặc hiển thị sai.
+
+**Không dùng trong lúc render** (chỉ dùng trong `useEffect`, event handler, hoặc truyền từ server xuống):
+
+| ❌ Trong render | Vì sao khác nhau | ✅ Thay bằng |
+|---|---|---|
+| `Date.now()`, `new Date()` | Server/lúc build và trình duyệt khác thời điểm | Lấy thời điểm ở server rồi truyền xuống; hoặc hiển thị sau khi mount |
+| `Math.random()`, `crypto.randomUUID()` làm id | Mỗi lần chạy một giá trị | `useId()` |
+| `window`, `localStorage`, `navigator`, `matchMedia` | Không tồn tại ở server | Đọc trong `useEffect`; hoặc dùng CSS (media query) thay vì JS |
+| Format ngày/số theo **múi giờ/locale của máy** | Máy build và máy người xem khác múi giờ | Truyền `timeZone`, `locale` cố định vào `Intl` |
+
+```ts
+// ✅ cố định múi giờ khi format ngày thuần (yyyy-mm-dd).
+// Ngày thuần được parse là nửa đêm UTC; format theo múi giờ máy sẽ ra ngày hôm trước
+// ở mọi nơi phía tây UTC, làm HTML lúc build và lúc hydrate lệch nhau.
+const dateFormatter = new Intl.DateTimeFormat('vi-VN', { dateStyle: 'medium', timeZone: 'UTC' });
+```
+
+- Giá trị chỉ có ở client (theme từ localStorage, kích thước màn hình) → render giá trị mặc định ở lần đầu, cập nhật sau khi mount; hoặc dùng cookie để server biết trước.
+- Tránh `suppressHydrationWarning` trừ chỗ thật sự không tránh được (ví dụ timestamp cụ thể), và ghi comment lý do.
+- Cây component ở entry server và entry client phải **giống nhau** (cùng provider, cùng `StrictMode`, cùng router).
+- Xem thêm về ngày giờ: [core/datetime-money.md](../../core/datetime-money.md).

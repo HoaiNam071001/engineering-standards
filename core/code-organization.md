@@ -176,6 +176,30 @@ export const SESSION_REFRESH_INTERVAL_MS = 5 * ONE_MINUTE_MS;
 - Dùng `Record<Type, ...>` cho bảng ánh xạ, giúp TypeScript báo lỗi khi thêm trạng thái mới mà quên label.
 - Constant **không chứa logic**. Nếu cần tính toán, viết hàm thuần cạnh nó.
 
+### Suy ra thay vì duy trì bảng tra tay
+
+Nếu giá trị **tính được** từ dữ liệu sẵn có, đừng bắt người viết duy trì một bảng ánh xạ tay. Bảng tay sẽ thiếu mục mới và lệch theo thời gian.
+
+| ❌ Duy trì tay | ✅ Suy ra |
+|---|---|
+| Map `category → màu` phải thêm mỗi khi có category mới | Hash chuỗi category → chọn trong palette cố định (cùng input luôn ra cùng màu) |
+| Danh sách route/menu viết tay | Sinh từ cấu trúc thư mục ([auto-discovery](../architecture/frontend.md#auto-discovery-thêm-module--thêm-folder)) |
+| Type viết tay song song với schema | `z.infer<typeof schema>` |
+| Mảng các giá trị enum viết lại ở UI | Lấy từ `Object.values(ORDER_STATUS)` |
+
+```ts
+const CATEGORY_PALETTE = ['indigo', 'sky', 'emerald', 'amber', 'rose'] as const;
+
+/** Cùng một category luôn ra cùng một màu, không cần bảng tra. */
+export function categoryColor(category: string): (typeof CATEGORY_PALETTE)[number] {
+  let hash = 0;
+  for (const char of category) hash = (hash * 31 + char.charCodeAt(0)) | 0;
+  return CATEGORY_PALETTE[Math.abs(hash) % CATEGORY_PALETTE.length]!;
+}
+```
+
+Ngoại lệ: khi ánh xạ mang **ý nghĩa nghiệp vụ** (trạng thái `CANCELLED` phải màu đỏ), dùng `Record<Type, ...>` viết tường minh để TypeScript bắt thiếu mục.
+
 ## 5. Ép bằng tool
 
 Cấu hình đầy đủ ở [stacks/javascript/tooling.md](../stacks/javascript/tooling.md) và [stacks/typescript/tooling.md](../stacks/typescript/tooling.md):

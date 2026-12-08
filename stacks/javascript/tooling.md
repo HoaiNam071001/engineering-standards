@@ -67,6 +67,12 @@ export default [
       complexity: ['warn', 10],
       'max-depth': ['warn', 3],
       'max-params': ['warn', 3],
+      // Giới hạn kích thước (xem core/code-organization.md)
+      'max-lines': ['error', { max: 300, skipBlankLines: true, skipComments: true }],
+      'max-lines-per-function': ['warn', { max: 50, skipBlankLines: true, skipComments: true }],
+      'no-magic-numbers': ['warn', {
+        ignore: [-1, 0, 1, 2, 100], ignoreArrayIndexes: true, ignoreDefaultValues: true,
+      }],
       'import-x/no-default-export': 'warn',
       'import-x/no-cycle': 'error',
       'import-x/order': ['error', {
@@ -75,6 +81,12 @@ export default [
         alphabetize: { order: 'asc' },
       }],
     },
+  },
+  {
+    // Ngoại lệ giới hạn kích thước & magic number
+    files: ['**/*.test.*', '**/*.spec.*', '**/*.config.*', '**/constants/**', '**/*.constants.*',
+      '**/constants.{js,ts}', '**/migrations/**', '**/i18n/**', '**/locales/**'],
+    rules: { 'max-lines': 'off', 'max-lines-per-function': 'off', 'no-magic-numbers': 'off' },
   },
   prettier, // luôn để cuối: tắt các rule xung đột với Prettier
 ];

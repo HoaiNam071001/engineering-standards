@@ -39,11 +39,15 @@ export default tseslint.config(
       'react/jsx-boolean-value': ['error', 'never'],
       'react/no-array-index-key': 'warn',
       'react/button-has-type': 'error',
+      // Chia nhỏ component (xem components.md)
+      'react/no-multi-comp': ['warn', { ignoreStateless: true }],
+      'react/jsx-max-depth': ['warn', { max: 6 }],
       // Ép ranh giới feature (xem architecture/frontend.md)
       'import-x/no-restricted-paths': ['error', {
         zones: [
           { target: './src/features', from: './src/app' },
-          { target: ['./src/components', './src/hooks', './src/lib', './src/utils', './src/types'],
+          { target: ['./src/components', './src/hooks', './src/lib', './src/utils', './src/types',
+            './src/constants'],
             from: ['./src/features', './src/app'] },
           // lặp lại cho mỗi feature, hoặc dùng eslint-plugin-boundaries
           { target: './src/features/orders', from: './src/features', except: ['./orders'] },
@@ -52,6 +56,15 @@ export default tseslint.config(
     },
   },
 );
+```
+
+Giới hạn riêng cho file component (chặt hơn file `.ts` thường):
+
+```js
+{
+  files: ['**/*.tsx'],
+  rules: { 'max-lines': ['error', { max: 250, skipBlankLines: true, skipComments: true }] },
+},
 ```
 
 > Với nhiều feature, cân nhắc `eslint-plugin-boundaries` để khai báo luật một lần thay vì liệt kê từng feature.

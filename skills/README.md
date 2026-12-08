@@ -4,7 +4,10 @@ Skill giúp Claude (hoặc AI agent khác) tự áp dụng bộ chuẩn khi vi�
 
 | Skill | Mô tả |
 |---|---|
-| [engineering-standards](engineering-standards/SKILL.md) | Đọc đúng file chuẩn theo stack của dự án và áp dụng khi viết / review / scaffold code |
+| [engineering-standards](engineering-standards/SKILL.md) | Đọc đúng file chuẩn theo stack của dự án và áp dụng khi viết / review / debug / scaffold code |
+| [learn-from-repo](learn-from-repo/SKILL.md) | Học quy chuẩn từ repo bên ngoài (style guide, boilerplate, bộ skill) và đưa vào bộ chuẩn này |
+
+Repo tham khảo theo loại dự án (kể cả bộ skill của bên thứ ba như `obra/superpowers`, `vercel-labs/agent-skills`): [references/external-repos.md](../references/external-repos.md).
 
 ## Cách dùng
 

@@ -10,7 +10,9 @@ engineering-standards/
 ├── core/                  # Nguyên tắc chung, áp dụng cho MỌI stack
 │   ├── principles.md      # Clean Code, SOLID, KISS, YAGNI
 │   ├── naming.md          # Quy tắc đặt tên
+│   ├── code-organization.md # Giới hạn dòng, chia nhỏ, tách dùng chung, constants
 │   ├── error-handling.md  # Xử lý lỗi & logging
+│   ├── debugging.md       # Quy trình debug + debug cùng AI tiết kiệm token
 │   ├── testing.md         # Chiến lược test
 │   ├── security.md        # Bảo mật cơ bản
 │   ├── code-review.md     # Quy trình & checklist review
@@ -29,7 +31,13 @@ engineering-standards/
 │   ├── react/
 │   ├── nextjs/
 │   └── nodejs/
-├── skills/                # Skill cho Claude / AI agent áp dụng bộ chuẩn (xem skills/README.md)
+├── skills/                # Skill cho Claude / AI agent (xem skills/README.md)
+│   ├── engineering-standards/ # Áp dụng bộ chuẩn khi code / review / debug
+│   └── learn-from-repo/       # Học quy chuẩn từ repo bên ngoài
+├── references/
+│   └── external-repos.md  # Repo chuyên biệt theo loại dự án (web, BE, mobile, AI skill...)
+├── templates/
+│   └── CLAUDE.md          # Mẫu CLAUDE.md cho từng dự án (tiết kiệm token)
 └── scripts/new-stack.sh   # Tạo folder stack mới từ template
 ```
 

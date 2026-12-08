@@ -7,6 +7,7 @@
 | File | Nội dung |
 |---|---|
 | [coding-style.md](coding-style.md) | Component, props, hooks, state, styling, test |
+| [components.md](components.md) | Chia nhỏ component, khi nào tách ra dùng chung, thiết kế component shared |
 | [project-structure.md](project-structure.md) | Cấu trúc feature-based (bulletproof-react) |
 | [tooling.md](tooling.md) | Vite, ESLint React, Vitest + Testing Library, MSW, Playwright |
 
@@ -25,7 +26,9 @@
 ## Checklist nhanh
 
 - [ ] Function component + hooks; không class component
-- [ ] Mỗi component một file, tên `PascalCase`, **named export**
+- [ ] Mỗi component một file, tên `PascalCase`, **named export**, ≤ 150 dòng (tối đa 250)
+- [ ] UI lặp ở nơi thứ 2 → tách component; dùng ở ≥ 2 feature → đưa vào `src/components/`
+- [ ] Không hardcode route, text, màu, số: dùng `ROUTES`, i18n, design token, constants
 - [ ] Props có type rõ ràng; không truyền quá nhiều prop (> ~7 là dấu hiệu cần tách)
 - [ ] Dữ liệu server dùng TanStack Query, không `useEffect` + `fetch` thủ công
 - [ ] Không lưu state có thể **tính ra** từ props/state khác

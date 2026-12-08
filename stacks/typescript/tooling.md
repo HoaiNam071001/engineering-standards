@@ -73,6 +73,14 @@ export default tseslint.config(
       curly: ['error', 'all'],
       complexity: ['warn', 10],
       'max-depth': ['warn', 3],
+      'max-params': ['warn', 3],
+      'max-lines': ['error', { max: 300, skipBlankLines: true, skipComments: true }],
+      'max-lines-per-function': ['warn', { max: 50, skipBlankLines: true, skipComments: true }],
+      '@typescript-eslint/no-magic-numbers': ['warn', {
+        ignore: [-1, 0, 1, 2, 100],
+        ignoreEnums: true, ignoreNumericLiteralTypes: true, ignoreReadonlyClassProperties: true,
+        ignoreTypeIndexes: true, ignoreArrayIndexes: true, ignoreDefaultValues: true,
+      }],
       'import-x/no-cycle': 'error',
       'import-x/no-default-export': 'warn',
 
@@ -96,6 +104,16 @@ export default tseslint.config(
   {
     files: ['**/*.js', '**/*.mjs', '**/*.cjs'],
     ...tseslint.configs.disableTypeChecked,
+  },
+  {
+    // Ngoại lệ giới hạn kích thước & magic number (xem core/code-organization.md)
+    files: ['**/*.test.*', '**/*.spec.*', '**/*.config.*', '**/constants/**', '**/*.constants.*',
+      '**/constants.ts', '**/migrations/**', '**/i18n/**', '**/locales/**'],
+    rules: {
+      'max-lines': 'off',
+      'max-lines-per-function': 'off',
+      '@typescript-eslint/no-magic-numbers': 'off',
+    },
   },
   prettier,
 );

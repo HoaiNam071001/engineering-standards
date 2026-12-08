@@ -40,6 +40,7 @@ my-next-app/
 │   │   ├── db.ts                     # Prisma/Drizzle client ('server-only')
 │   │   ├── auth.ts                   # requireSession()...
 │   │   └── utils.ts
+│   ├── constants/                    # routes.ts, storage-keys.ts... (xem core/code-organization.md)
 │   ├── config/
 │   │   ├── env.ts                    # env public (NEXT_PUBLIC_*)
 │   │   └── server-env.ts             # secret, 'server-only'

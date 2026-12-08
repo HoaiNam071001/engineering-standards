@@ -27,6 +27,7 @@ my-app/
 │   │   │   ├── hooks/
 │   │   │   ├── types/
 │   │   │   ├── utils/
+│   │   │   ├── constants.ts             # hằng số riêng của feature
 │   │   │   └── index.ts                 # public API của feature
 │   │   └── auth/
 │   │
@@ -41,6 +42,7 @@ my-app/
 │   ├── stores/                  # Zustand store toàn cục (nếu có)
 │   ├── types/
 │   ├── utils/
+│   ├── constants/               # routes.ts, storage-keys.ts, pagination.ts, time.ts...
 │   ├── config/
 │   │   └── env.ts               # validate import.meta.env bằng Zod
 │   └── testing/                 # MSW handlers, test utils, mock data

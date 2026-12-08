@@ -46,6 +46,11 @@ Code review để **cải thiện sức khoẻ tổng thể của codebase** the
 - [ ] Tên rõ nghĩa? (xem [naming.md](naming.md))
 - [ ] Hàm ngắn, một việc? Comment giải thích "vì sao" ở chỗ khó?
 
+**Tổ chức code** (xem [code-organization.md](code-organization.md))
+- [ ] File ≤ 300 dòng, component ≤ 250 dòng, hàm ≤ 50 dòng?
+- [ ] Có component/hàm bị copy-paste thay vì tách dùng chung? Đã kiểm tra xem có sẵn bản shared chưa?
+- [ ] Có hardcode số, route, endpoint, trạng thái, text, màu thay vì constants / i18n / token?
+
 **Test**
 - [ ] Có test cho logic mới / bug fix? Test có thực sự kiểm tra hành vi?
 

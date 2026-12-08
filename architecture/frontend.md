@@ -22,7 +22,8 @@ src/
 ├── stores/       # global state (nếu thật sự cần)
 ├── types/        # type dùng chung
 ├── utils/        # hàm thuần dùng chung
-└── config/       # env, hằng số toàn cục
+├── constants/    # hằng số toàn app: routes, storage keys... (xem core/code-organization.md)
+└── config/       # env
 ```
 
 ## Luật phụ thuộc (one-way)
@@ -33,6 +34,7 @@ app  ──►  features  ──►  components / hooks / lib / utils / types
 
 - `features/*` **không import lẫn nhau**. Cần dùng chung → đưa xuống tầng shared, hoặc ghép chúng ở tầng `app/` (route/page).
 - Tầng shared **không import** từ `features/` hay `app/`.
+- Component/hook/util dùng ở ≥ 2 feature → chuyển xuống tầng shared (quy tắc "2 nơi" tại [core/code-organization.md](../core/code-organization.md#3-dùng-chung-khi-nào-tách-ra-shared)).
 - Import feature qua `index.ts`: `import { OrderList } from '@/features/orders'`, không `@/features/orders/components/order-list`.
 
 Ép bằng ESLint:

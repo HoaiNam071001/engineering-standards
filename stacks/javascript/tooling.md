@@ -6,7 +6,7 @@ Cấu hình **nền** cho mọi dự án JS/TS. Các stack khác (typescript, re
 |---|---|
 | Package manager | **pnpm** (hoặc npm, thống nhất trong dự án; commit lockfile) |
 | Node version | `.nvmrc` + `"engines"` trong `package.json` (dùng bản **LTS**) |
-| Lint | **ESLint** (flat config `eslint.config.js`) |
+| Lint | **ESLint** (flat config `eslint.config.js`); hoặc **Oxlint** (xem bên dưới) |
 | Format | **Prettier** |
 | Git hooks | **Husky** + **lint-staged** |
 | Commit message | **commitlint** (Conventional Commits) |
@@ -91,6 +91,39 @@ export default [
   prettier, // luôn để cuối: tắt các rule xung đột với Prettier
 ];
 ```
+
+## Lựa chọn thay thế: Oxlint
+
+[Oxlint](https://oxc.rs/docs/guide/usage/linter) viết bằng Rust, nhanh hơn ESLint nhiều lần, cấu hình bằng `.oxlintrc.json`. Hợp với dự án nhỏ, prototype, hoặc khi lint đang làm chậm pre-commit/CI.
+
+| | ESLint | Oxlint |
+|---|---|---|
+| Tốc độ | Chậm hơn trên repo lớn | Rất nhanh |
+| Hệ sinh thái plugin | Đầy đủ (import boundaries, a11y, Next.js, Tailwind...) | Đang mở rộng; đã có các rule phổ biến của react, typescript, import, jsx-a11y |
+| Rule cần type (`no-floating-promises`...) | Có (typescript-eslint) | Có ở chế độ type-aware (cần cài thêm) |
+
+Quy tắc chọn:
+- **Mặc định: ESLint** với cấu hình trong bộ chuẩn, vì cần các rule ép ranh giới module và rule giới hạn kích thước.
+- Dùng Oxlint thì **bật tương đương** các rule quan trọng của bộ chuẩn (`max-lines`, `no-console`, `eqeqeq`, `react/rules-of-hooks`, `jsx-a11y`...). Rule nào Oxlint chưa có thì chạy thêm ESLint chỉ với những rule đó (`eslint-plugin-oxlint` giúp tắt các rule đã trùng).
+- Không chạy cả hai với **cùng** bộ rule.
+
+```json
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "import", "jsx-a11y", "oxc"],
+  "categories": { "correctness": "error", "suspicious": "warn" },
+  "rules": {
+    "eqeqeq": "error",
+    "no-console": ["warn", { "allow": ["warn", "error"] }],
+    "max-lines": ["error", { "max": 300, "skipBlankLines": true, "skipComments": true }],
+    "react/rules-of-hooks": "error",
+    "react/only-export-components": ["warn", { "allowConstantExport": true }],
+    "typescript/no-explicit-any": "error"
+  }
+}
+```
+
+> Tên rule và plugin của Oxlint thay đổi theo phiên bản; kiểm tra tài liệu Oxlint khi áp dụng.
 
 ## Git hooks
 

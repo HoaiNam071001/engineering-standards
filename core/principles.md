@@ -81,6 +81,9 @@ function process(order) {
 Validate input ở biên hệ thống (API, form, đọc file, biến môi trường). Lỗi phát hiện càng sớm càng rẻ.
 Xem [error-handling.md](error-handling.md).
 
+Thứ tự ưu tiên khi phát hiện lỗi: **lúc compile (TypeScript) → lúc build → lúc khởi động app → lúc chạy**.
+Ví dụ: registry tự tìm module mà gặp module thiếu file bắt buộc thì **throw lúc build**, không lặng lẽ bỏ qua rồi để người dùng gặp trang trắng ([architecture/frontend.md](../architecture/frontend.md#auto-discovery-thêm-module--thêm-folder)).
+
 ## 9. Boy Scout Rule
 
 Rời khỏi đoạn code sạch hơn lúc bạn đến. Refactor nhỏ, đi kèm thay đổi liên quan; refactor lớn thì tách PR riêng.

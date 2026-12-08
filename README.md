@@ -48,7 +48,8 @@ engineering-standards/
 ├── references/
 │   └── external-repos.md  # Repo chuyên biệt theo loại dự án (web, BE, mobile, AI skill...)
 ├── templates/
-│   └── CLAUDE.md          # Mẫu CLAUDE.md cho từng dự án (tiết kiệm token)
+│   ├── CLAUDE.template.md # Mẫu CLAUDE.md cho từng dự án (copy và đổi tên thành CLAUDE.md)
+│   └── project-skill/     # Mẫu SKILL.md cho skill riêng của dự án
 └── scripts/new-stack.sh   # Tạo folder stack mới từ template
 ```
 

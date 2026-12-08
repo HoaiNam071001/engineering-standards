@@ -102,6 +102,7 @@ export async function cancelOrder(input: unknown) {
 - `export const metadata` hoặc `generateMetadata` cho mọi trang public.
 - Thư viện nặng chỉ dùng ở client → `dynamic(() => import(...), { ssr: false })`.
 - Theo dõi Core Web Vitals (LCP, INP, CLS).
+- Render tất định để tránh lỗi hydration (không `Date.now()`, `Math.random()`, `window` trong render; cố định `timeZone` khi format): xem [react/coding-style.md](../react/coding-style.md#11-ssr--ssg-render-tất-định-tránh-lỗi-hydration).
 
 ## 8. Default export
 

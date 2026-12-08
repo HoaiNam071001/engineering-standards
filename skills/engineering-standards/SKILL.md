@@ -67,7 +67,7 @@ Nếu stack chưa có trong `stacks/`, áp dụng `core/` + `architecture/`, tra
 - Dựng cấu trúc thư mục theo `project-structure.md` của stack.
 - Copy cấu hình từ `tooling.md`: ESLint, Prettier, tsconfig, Husky, lint-staged, commitlint, CI, `.editorconfig`.
 - Tạo `.env.example`, `README.md`, `docs/adr/0001-*.md`, `.github/pull_request_template.md` (mẫu trong `core/git.md`).
-- Tạo `CLAUDE.md` ngắn gọn từ `templates/CLAUDE.md`.
+- Tạo `CLAUDE.md` ngắn gọn từ `templates/CLAUDE.template.md`.
 - Tạo sẵn `src/constants/` và bộ component dùng chung cơ bản (`stacks/react/components.md` mục 5).
 
 ### Khi review code
@@ -100,4 +100,6 @@ Commit message theo Conventional Commits (`core/git.md`): `feat(scope): ...`, `f
 - Không tạo file vượt giới hạn dòng, không copy-paste component sang nơi thứ 2, không hardcode giá trị lặp lại.
 - Không dùng float cho tiền, không lưu thời điểm không có múi giờ, không nối chuỗi để ghép câu hiển thị.
 - Không thêm thư viện thứ hai cho việc đã có thư viện chuẩn (`core/dependencies.md`).
-- Không báo "xong" khi chưa đạt `process/definition-of-done.md` (test, lint, typecheck xanh).
+- Không báo "xong" khi chưa đạt `process/definition-of-done.md` (test, lint, typecheck xanh). Trước khi báo xong, rà lại: còn chỗ trống, `TODO`, placeholder, hoặc mô tả hứa nhiều hơn thứ đã làm không? Có thì nói rõ phần còn thiếu.
+- Không tự bịa nội dung nghiệp vụ, số liệu, dữ liệu trông như thật; thiếu thông tin thì hỏi.
+- Có SSR/SSG thì không dùng `Date.now()`, `Math.random()`, `window` trong render (`stacks/react/coding-style.md` mục 11).

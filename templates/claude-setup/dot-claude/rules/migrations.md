@@ -8,9 +8,9 @@ paths:
 
 # Database & migration rules (engineering-standards/architecture/database.md)
 
-- Không sửa migration đã commit; luôn tạo migration mới.
-- Thay đổi theo expand → migrate → contract: đổi tên cột / thêm NOT NULL / xoá cột phải chia nhiều bước, mỗi bước một lần deploy.
-- Bảng `snake_case` số nhiều; cột `snake_case`; thời điểm `timestamptz` tên `*_at`; tiền `bigint`/`numeric`, không float.
-- Khoá ngoại có index; `CREATE INDEX CONCURRENTLY` cho bảng lớn.
-- Tách migration đổi schema và migration đổi dữ liệu; backfill theo lô.
-- Migration xoá dữ liệu / bảng lớn → ghi rủi ro + kế hoạch rollback trong mô tả PR và hỏi người dùng trước.
+- Never edit a committed migration; always create a new one.
+- Use expand → migrate → contract: renaming a column, adding NOT NULL or dropping a column takes several steps, one deploy each.
+- Tables `snake_case` plural; columns `snake_case`; timestamps `timestamptz` named `*_at`; money `bigint`/`numeric`, never float.
+- Index foreign keys; `CREATE INDEX CONCURRENTLY` on large tables.
+- Separate schema migrations from data migrations; backfill in batches.
+- A migration that deletes data or large tables → state risk + rollback plan in the PR description and ask the user first.

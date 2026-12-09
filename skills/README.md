@@ -20,9 +20,17 @@ mkdir -p .claude/skills && cp -R path/to/engineering-standards/skills/engineerin
 mkdir -p ~/.claude/skills && cp -R path/to/engineering-standards/skills/engineering-standards ~/.claude/skills/
 ```
 
-Skill tham chiếu tới các file như `core/...`, `stacks/...`. Để Claude đọc được, hãy làm một trong hai cách:
-- clone repo `engineering-standards` cạnh dự án (hoặc thêm làm git submodule tại `docs/standards/`), **hoặc**
-- dùng skill ngay trong repo này (khi làm việc tại đây).
+**Cách khuyến nghị (dùng một mình, nhiều dự án)**: chạy một lần
+
+```bash
+./scripts/install-skills.sh      # cài vào ~/.claude/skills, tự điền đường dẫn tuyệt đối tới repo này
+```
+
+Skill tham chiếu tới `core/...`, `stacks/...` qua `{{STANDARDS_DIR}}`; script thay placeholder bằng đường dẫn thật. Chạy lại sau khi `git pull` hoặc di chuyển repo. Dùng skill ngay trong repo này thì không cần cài.
+
+Cách thủ công (copy như trên) chỉ chạy được nếu bạn tự thay `{{STANDARDS_DIR}}` hoặc clone repo cạnh dự án.
+
+Skill chỉ nạp `core/RULES.md` + `stacks/<stack>/RULES.md` (ngắn), còn file dài chỉ đọc khi cần. Nếu `AGENTS.md` của dự án đã nhúng sẵn luật cứng (`setup-ai.sh --stack ...`), skill bỏ qua bước này.
 
 **Claude.ai**: nén folder `engineering-standards/` thành file `.zip` rồi tải lên mục Skills (nếu tổ chức của bạn cho phép).
 

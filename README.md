@@ -8,6 +8,7 @@ Mục tiêu: dự án mới khởi động nhanh, code nhất quán, review dễ
 ```
 engineering-standards/
 ├── core/                  # Nguyên tắc chung, áp dụng cho MỌI stack
+│   ├── RULES.md           # Luật cứng (tiếng Anh, ngắn): được nhúng vào AGENTS.md của dự án
 │   ├── principles.md      # Clean Code, SOLID, KISS, YAGNI
 │   ├── naming.md          # Quy tắc đặt tên
 │   ├── code-organization.md # Giới hạn dòng, chia nhỏ, tách dùng chung, constants
@@ -34,7 +35,7 @@ engineering-standards/
 │   ├── caching.md         # Các tầng cache, key, invalidation
 │   ├── monorepo.md        # Chia sẻ type/schema giữa FE và BE
 │   └── adr/               # Architecture Decision Records
-├── stacks/                # Chuẩn RIÊNG cho từng stack, mỗi stack 1 folder
+├── stacks/                # Chuẩn RIÊNG cho từng stack, mỗi stack 1 folder (có RULES.md = bản luật cứng)
 │   ├── _template/         # Khuôn để tạo stack mới
 │   ├── javascript/
 │   ├── typescript/
@@ -53,10 +54,13 @@ engineering-standards/
 ├── templates/
 │   ├── CLAUDE.template.md # Mẫu CLAUDE.md cho từng dự án (copy và đổi tên thành CLAUDE.md)
 │   ├── project-skill/     # Mẫu SKILL.md cho skill riêng của dự án
-│   └── claude-setup/      # Bộ .claude/ mẫu: settings, hook, subagent, rule (cài bằng scripts/setup-ai.sh)
+│   ├── claude-setup/      # Bộ .claude/ mẫu: settings, hook, subagent, rule (cài bằng scripts/setup-ai.sh)
+│   └── tooling/           # ESLint, Prettier, tsconfig, commitlint, husky mẫu (setup-ai.sh --tooling)
 └── scripts/
     ├── new-stack.sh       # Tạo folder stack mới từ template
-    └── setup-ai.sh        # Cài bộ cấu hình AI mẫu vào một dự án
+    ├── setup-ai.sh        # Cài cấu hình AI + luật cứng + tooling vào một dự án
+    ├── install-skills.sh  # Cài skill vào ~/.claude/skills (điền sẵn đường dẫn repo này)
+    └── check-links.mjs    # Kiểm tra link nội bộ (chạy trong CI)
 ```
 
 ## Cách dùng
@@ -65,7 +69,8 @@ engineering-standards/
 2. **Đọc folder stack** của dự án (ví dụ `stacks/react/` + `stacks/typescript/`).
    Một dự án có thể dùng nhiều stack cùng lúc.
 3. **Copy cấu hình tool** từ `stacks/<stack>/tooling.md` vào dự án.
-4. **Thiết lập AI cho dự án**: `./scripts/setup-ai.sh <dự-án>` rồi đọc [ai/README.md](ai/README.md).
+4. **Thiết lập AI cho dự án**: `./scripts/setup-ai.sh <dự-án> --stack react,nextjs --tooling` (nhúng "luật cứng" vào `AGENTS.md`, copy ESLint/Prettier/tsconfig), rồi đọc [ai/README.md](ai/README.md).
+   Cài skill dùng chung cho mọi dự án trên máy: `./scripts/install-skills.sh`.
 5. **Ghi lại quyết định kiến trúc quan trọng** bằng ADR trong dự án (mẫu tại `architecture/adr/`).
 
 ### Thứ tự ưu tiên khi có mâu thuẫn

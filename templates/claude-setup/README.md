@@ -3,8 +3,11 @@
 Cài vào dự án:
 
 ```bash
-path/to/engineering-standards/scripts/setup-ai.sh /path/to/project [--pm pnpm|npm|yarn]
+path/to/engineering-standards/scripts/setup-ai.sh /path/to/project --stack react,nextjs --tooling [--pm pnpm|npm|yarn]
 ```
+
+- `--stack`: nhúng `core/RULES.md` + `stacks/<stack>/RULES.md` (đã tự thêm stack phụ thuộc) vào `AGENTS.md`, nên AI luôn có luật cứng trong ngữ cảnh mà không phải đọc file. Chỉ ghi vào `AGENTS.md` mới tạo. Đường dẫn repo chuẩn được điền sẵn; nếu `AGENTS.md` dùng chung nhiều máy thì sửa lại đường dẫn đó.
+- `--tooling`: copy ESLint, Prettier, tsconfig, commitlint, husky từ [templates/tooling/](../tooling/README.md). Lint ép quy tắc bằng máy, không tốn token ngữ cảnh.
 
 Folder tên `dot-claude/` (không phải `.claude/`) để Claude Code **không** nạp các hook/agent/rule mẫu khi bạn đang làm việc trong chính repo bộ chuẩn này. Script copy nó thành `.claude/` trong dự án đích.
 

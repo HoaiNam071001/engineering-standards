@@ -7,11 +7,11 @@ paths:
 
 # Component rules (engineering-standards/stacks/react/)
 
-- Component ≤ 150 dòng (tối đa 250); một component export chính mỗi file; named export (trừ file framework yêu cầu).
-- Trước khi viết mới: tìm component dùng chung có sẵn (bảng trong CLAUDE.md). UI lặp ở nơi thứ 2 → tách component.
-- `src/components/` không import từ `features/`, không gọi API, không chứa nghiệp vụ.
-- Dữ liệu server dùng TanStack Query (hoặc Server Component); không `useEffect` + `fetch`.
-- Đủ trạng thái loading / error / empty.
-- Không hardcode: text → i18n, route → `ROUTES`, màu/khoảng cách → token; không giá trị Tailwind tuỳ ý.
-- Có SSR/SSG: không `Date.now()`, `Math.random()`, `window` trong render.
-- a11y: thẻ đúng nghĩa, label cho input, điều khiển được bằng bàn phím.
+- Component ≤ 150 lines (max 250); one main exported component per file; named export (unless the framework requires default).
+- Before writing a new one, look for an existing shared component (table in CLAUDE.md). UI repeated a 2nd time → extract a component.
+- `src/components/` never imports from `features/`, calls APIs, or holds business logic.
+- Server data via TanStack Query (or Server Components); no `useEffect` + `fetch`.
+- Handle loading / error / empty states.
+- No hardcoding: text → i18n, routes → `ROUTES`, colors/spacing → tokens; no arbitrary Tailwind values.
+- With SSR/SSG: no `Date.now()`, `Math.random()`, `window` during render.
+- a11y: semantic elements, labels on inputs, keyboard operable.

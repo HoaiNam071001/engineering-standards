@@ -9,11 +9,11 @@ paths:
 
 # Test rules (engineering-standards/core/testing.md)
 
-- Test hành vi qua public API; không test chi tiết implementation.
-- AAA; tên test "khi … thì …"; mỗi test độc lập.
-- Dữ liệu từ factory; không copy-paste object lớn.
-- Chỉ mock ranh giới bên ngoài; HTTP mock bằng MSW; thời gian bằng fake timer.
-- Không `sleep` cố định; chờ theo điều kiện.
-- React: query theo role/label (`getByRole`), không theo class/test-id trừ khi bất khả kháng.
-- Snapshot chỉ cho output nhỏ, ổn định; không `-u` hàng loạt.
-- Chạy hẹp: `pnpm vitest run <file>`.
+- Test behavior through the public API, not implementation details.
+- AAA; test names "when … then …"; each test independent.
+- Data from factories; do not copy-paste large objects.
+- Mock only external boundaries; HTTP with MSW; time with fake timers.
+- No fixed `sleep`; wait on a condition.
+- React: query by role/label (`getByRole`), not class/test-id unless unavoidable.
+- Snapshots only for small, stable output; never bulk `-u`.
+- Run narrow: `pnpm vitest run <file>`.

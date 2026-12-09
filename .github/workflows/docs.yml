@@ -1,0 +1,17 @@
+name: docs
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Link nội bộ
+        run: node scripts/check-links.mjs
+      - name: shellcheck (script + hook)
+        run: shellcheck scripts/*.sh templates/claude-setup/dot-claude/hooks/*.sh

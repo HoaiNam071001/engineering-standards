@@ -1,11 +1,20 @@
 #!/usr/bin/env bash
 # Cài bộ cấu hình AI mẫu vào một dự án. Không ghi đè file đã tồn tại.
-# Dùng: ./scripts/setup-ai.sh /path/to/project
+# Dùng: ./scripts/setup-ai.sh /path/to/project [--pm pnpm|npm|yarn]
 set -euo pipefail
 
 if [[ $# -lt 1 ]]; then
-  echo "Usage: $0 <project-dir>" >&2
+  echo "Usage: $0 <project-dir> [--pm pnpm|npm|yarn]" >&2
   exit 1
+fi
+
+pm="pnpm"
+if [[ "${2:-}" == "--pm" ]]; then
+  pm="${3:-}"
+  if [[ ! "$pm" =~ ^(pnpm|npm|yarn)$ ]]; then
+    echo "Error: --pm must be pnpm, npm or yarn" >&2
+    exit 1
+  fi
 fi
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -30,6 +39,11 @@ while IFS= read -r -d '' file; do
   copy_if_absent "$file" "$target/.claude/$rel"
 done < <(find "$src" -type f -print0)
 chmod +x "$target"/.claude/hooks/*.sh 2>/dev/null || true
+
+# Đổi pnpm → package manager đã chọn, chỉ với settings.json do script này vừa tạo
+if [[ "$pm" != "pnpm" && " ${created[*]:-} " == *" .claude/settings.json "* ]]; then
+  sed -i.bak "s/Bash(pnpm /Bash($pm /g" "$target/.claude/settings.json" && rm -f "$target/.claude/settings.json.bak"
+fi
 
 # 2. File hướng dẫn: AGENTS.md là nguồn chính, CLAUDE.md import nó
 if [[ ! -e "$target/AGENTS.md" && ! -e "$target/CLAUDE.md" ]]; then

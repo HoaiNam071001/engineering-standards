@@ -4,9 +4,11 @@
 set -uo pipefail
 cd "${CLAUDE_PROJECT_DIR:-.}" || exit 0
 
-cat <<'EOF'
+if [ -f yarn.lock ]; then PM=yarn; elif [ -f package-lock.json ]; then PM=npm; else PM=pnpm; fi
+
+cat <<EOF
 Reminder after compaction:
-- Verify before finishing: `pnpm verify:quick` (or `pnpm verify`); run narrow tests with `pnpm vitest run <path>`.
+- Verify before finishing: \`$PM run verify:quick\` (or \`$PM run verify\`); run narrow tests with \`$PM exec vitest run <path>\`.
 - Follow CLAUDE.md and engineering-standards. Keep diffs small and in scope.
 - Do not invent business content or data; ask when unclear.
 EOF

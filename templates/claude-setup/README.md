@@ -3,7 +3,7 @@
 Cài vào dự án:
 
 ```bash
-path/to/engineering-standards/scripts/setup-ai.sh /path/to/project
+path/to/engineering-standards/scripts/setup-ai.sh /path/to/project [--pm pnpm|npm|yarn]
 ```
 
 Folder tên `dot-claude/` (không phải `.claude/`) để Claude Code **không** nạp các hook/agent/rule mẫu khi bạn đang làm việc trong chính repo bộ chuẩn này. Script copy nó thành `.claude/` trong dự án đích.
@@ -35,13 +35,15 @@ Script cũng tạo `AGENTS.md` (nguồn chính, từ [CLAUDE.template.md](../CLA
 
 ## Yêu cầu
 
+- **bash**: macOS/Linux có sẵn; Windows dùng Git Bash hoặc WSL (hook và `setup-ai.sh` không chạy trong PowerShell/cmd thuần).
 - `jq` trên máy (hook đọc JSON đầu vào). Thiếu `jq` → hook không chặn gì (fail-open).
+- Package manager: hook tự nhận theo lockfile (pnpm / yarn / npm). `settings.json` mặc định viết cho pnpm; cài với `--pm npm|yarn` để đổi.
 - Script `verify:quick` hoặc `typecheck` trong `package.json` để hook Stop có việc để chạy.
 - ESLint hoặc Oxlint, Prettier cài trong dự án (thiếu thì hook tương ứng tự bỏ qua).
 
 ## Tuỳ chỉnh sau khi cài
 
-1. `settings.json`: đổi `pnpm` thành package manager của dự án; thêm lệnh an toàn hay dùng vào `allow`.
+1. `settings.json`: nếu không dùng `--pm`, đổi `pnpm` thành package manager của dự án; thêm lệnh an toàn hay dùng vào `allow`.
 2. `hooks/protect-files.sh`: thêm đường dẫn cần bảo vệ của dự án.
 3. `rules/*.md`: sửa `paths` cho khớp cấu trúc thư mục.
 4. `agents/*.md`: chỉnh `model` theo chi phí; thêm checklist riêng của dự án.

@@ -19,15 +19,21 @@ CHANGED=$( { git diff --name-only HEAD 2>/dev/null; git ls-files --others --excl
   | grep -E '\.(ts|tsx|js|jsx|mjs|cjs)$' || true)
 [ -z "$CHANGED" ] && exit 0
 
+# Package manager theo lockfile (mặc định pnpm)
+if [ -f pnpm-lock.yaml ]; then PM=pnpm
+elif [ -f yarn.lock ]; then PM=yarn
+elif [ -f package-lock.json ]; then PM=npm
+else PM=pnpm; fi
+
 # Ưu tiên script của dự án: verify:quick → typecheck
 if [ -f package.json ] && jq -e '.scripts["verify:quick"]' package.json >/dev/null 2>&1; then
-  CMD="pnpm -s verify:quick"
+  CMD="$PM run -s verify:quick"
 elif [ -f package.json ] && jq -e '.scripts.typecheck' package.json >/dev/null 2>&1; then
-  CMD="pnpm -s typecheck"
+  CMD="$PM run -s typecheck"
 else
   exit 0
 fi
-command -v pnpm >/dev/null 2>&1 || exit 0
+command -v "$PM" >/dev/null 2>&1 || exit 0
 
 OUTPUT=$($CMD 2>&1)
 if [ $? -ne 0 ]; then

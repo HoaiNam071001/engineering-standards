@@ -70,8 +70,8 @@ engineering-standards/
 
 ### Thứ tự ưu tiên khi có mâu thuẫn
 
-`stacks/<stack>/` > `core/` > thói quen cá nhân.
-Chuẩn riêng của stack được phép ghi đè chuẩn chung, nhưng phải nói rõ lý do.
+Quyết định có chủ đích của dự án (ví dụ có ADR) > `stacks/<stack>/` > `core/` > thói quen cá nhân.
+Stack được phép ghi đè `core/`, và dự án được phép ghi đè stack, nhưng phải nói rõ lý do.
 
 ## Thêm stack mới
 
